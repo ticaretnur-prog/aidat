@@ -46,6 +46,7 @@ a{color:var(--brand);text-decoration:none}
 .nav svg{width:17px;height:17px;flex:none;opacity:.9}
 .nbadge{margin-left:auto;background:#e9a23b;color:#13392b;font-size:11px;font-weight:700;border-radius:10px;padding:0 7px;line-height:18px}.nbadge.bad{background:#e5574c;color:#fff}
 .side-foot{margin-top:auto;font-size:11.5px;color:#9cc4b2;padding:10px;border-top:1px solid #23503f}
+.side-ver{background:none;border:0;color:#9cc4b2;font:inherit;font-size:12px;text-align:left;padding:4px 10px 10px;cursor:pointer}.side-ver:hover{color:#fff}
 .side-foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fae7f;margin-right:6px}
 .side-foot .dot.warn{background:#e9a23b}
 /* Main */
@@ -507,6 +508,7 @@ a.step:hover{border-color:var(--brand)}
     <div class="bina-sec"><label for="binaSec">Bina</label><select id="binaSec"></select></div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot" id="sideFoot"></div>
+    <button type="button" class="side-ver" id="sideVer" data-act="webSurumNot" title="Bu sürümdeki yenilikler"></button>
   </aside>
   <main class="main">
     <div class="top"><button class="btn menu-btn" data-act="toggleMenu" aria-label="Menü">☰</button><div class="grow"><h1 id="pgTitle"></h1><div class="sub" id="pgSub"></div></div><select id="mBina" aria-label="Bina seç"></select><span class="sync" id="syncDurum" role="status"></span><div class="row" id="pgActions"></div></div>
@@ -533,8 +535,9 @@ const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağust
 /* Web kopyasında config.js bulunur; bilgisayardaki dosyada WEB=false ve her şey eskisi gibi çalışır */
 const WEB=!!window.AIDAT_CONFIG;let ME=null;
 /* Her yayında sürüm artırılır; açık sayfalar bu satırı sunucudakiyle karşılaştırıp yenileme bildirimi gösterir */
-const SURUM='1.4';
-const SURUM_NOT=['Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
+const SURUM='1.5';
+document.getElementById('sideVer').textContent='Sürüm '+SURUM;
+const SURUM_NOT=['Sürüm numarası menünün altında ve giriş ekranında yazıyor','Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
 const BREG_KEY='aidat-aktif-bina';
 const BINALAR=[
   {id:'b1',ad:'1. Bina',kisa:'Aidat',alt:'',slug:'bina-1',key:'aidat-b1',klasor:null,db:'aidat-b1',tip:'ismerkezi',wk:'b1'},
@@ -2994,7 +2997,7 @@ async function profilOku(){const {data:{session}}=await SB.auth.getSession();if(
   if(!p||!p.active){webTemizle();await cikisYap();webGiris('Bu hesabın aidat programına yetkisi yok. Yöneticinin sizi eklemesi gerekiyor.');return null;}
   const eski=ME?.role;ME=p;if(eski&&eski!==p.role&&S)route();return p;}
 function webTemizle(){ME=null;KISI=[];YENI='';SRV={v:0,base:''};S=null;DEG=false;FC.clear();clearInterval(pollT);clearTimeout(pushT);syncErr='';window._obKontrol=false;['#content','#nav','#tabbar','#pgActions','#sideFoot','#print-area','#banner'].forEach(s=>$(s).innerHTML='');revokeFisURLs();closeModal();$('#mBody').innerHTML='';syncYaz();}
-function webKutu(h){document.body.classList.add('locked');$('#lock').innerHTML=`<div class="lock-box"><div class="logo-mark" style="width:68px;height:68px;margin:0 auto 14px">${LOGO_SVG}</div>${h}</div>`;}
+function webKutu(h){document.body.classList.add('locked');$('#lock').innerHTML=`<div class="lock-box"><div class="logo-mark" style="width:68px;height:68px;margin:0 auto 14px">${LOGO_SVG}</div>${h}<div class="small muted" style="margin-top:14px">Sürüm ${SURUM}</div></div>`;}
 function webGiris(msg=''){webKutu(`<h2>Aidat Yönetimi</h2><p class="muted" style="margin:4px 0 6px">Devam etmek için giriş yapın</p>
   <form id="wF"><label>E-posta<input type="email" id="wE" autocomplete="username" required></label><label>Şifre<input type="password" id="wP" autocomplete="current-password" required></label>
   <button class="btn primary" id="wB" style="width:100%;justify-content:center;margin-top:16px;min-height:46px">${ic('lock')}Giriş yap</button></form>
