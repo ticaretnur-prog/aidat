@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/ https://cdn.jsdelivr.net/npm/xlsx@0.18.5/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; worker-src blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data: blob:; connect-src 'self' https://hlznmyupxetwppvgotxh.supabase.co data: blob:; manifest-src 'self'; frame-src blob:; object-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/ https://cdn.jsdelivr.net/npm/xlsx@0.18.5/ https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/ https://cdn.jsdelivr.net/npm/jspdf@2.5.2/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; worker-src blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data: blob:; connect-src 'self' https://hlznmyupxetwppvgotxh.supabase.co data: blob:; manifest-src 'self'; frame-src blob:; object-src blob:; base-uri 'none'; form-action 'none'">
 <script>if(self!==top){document.documentElement.style.display='none';throw new Error('cerceve');}</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -324,6 +324,16 @@ a.step:hover{border-color:var(--brand)}
   table.t.mc tr.pay-sub{padding-top:0;border-bottom:0}table.t.mc tr.pay-head{border-bottom:0}table.t.mc tr.pay-sub.last{border-bottom:1px solid var(--line)}
 }
 .m-hero,#mBina{display:none}
+#surumBar{display:none}
+#surumBar.on{display:flex;position:fixed;z-index:110;right:22px;bottom:22px;max-width:430px;align-items:center;gap:10px;background:#12382b;color:#fff;border-radius:14px;padding:11px 12px 11px 16px;box-shadow:0 10px 30px rgba(0,0,0,.28);font-size:13.5px}
+#surumBar .grow b{display:block}#surumBar .btn{background:#fff;color:#0f5c45;border-color:transparent}#surumBar .btn.ghost{background:transparent;color:#fff}
+.pv-info{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.pv{background:#dfe7e3;border-radius:12px;padding:8px;overflow:auto;-webkit-overflow-scrolling:touch}
+.pv img{display:block;width:100%;background:#fff;border-radius:3px;margin:0 0 8px;cursor:zoom-in}.pv img:last-child{margin-bottom:0}
+.pv.yakin img{width:240%;max-width:none;cursor:zoom-out}
+.pv-bek{padding:50px 16px;text-align:center;color:var(--muted)}.pv-bek .track{height:8px;background:#dfe7e3;border-radius:5px;overflow:hidden;margin:14px auto 0;max-width:240px}.pv-bek .fill{height:100%;width:4%;background:var(--brand);transition:width .2s}
+#pdfAtolye{position:absolute;left:0;top:0;width:720px;z-index:-1;pointer-events:none}#pdfAtolye .doc{max-width:none;margin:0}
+@media screen and (max-width:860px){#surumBar.on{left:12px;right:12px;max-width:none;bottom:calc(88px + env(safe-area-inset-bottom))}body.locked #surumBar.on{bottom:calc(16px + env(safe-area-inset-bottom))}#content .doc{cursor:zoom-in}}
 /* ---- Telefon / tablet teması: yeşil başlık, yuvarlak beyaz kartlar ---- */
 @media screen and (max-width:860px){
   :root{--brand:#0f5c45;--brand2:#17765a;--brand-soft:#e1f3ea;--bg:#f0f5f2;--line:#e2e9e5;--radius:16px;--shadow:0 1px 3px rgba(15,60,45,.06)}
@@ -506,6 +516,7 @@ a.step:hover{border-color:var(--brand)}
 </div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"><div class="modal-h"><h3 id="mTitle"></h3><button class="btn ghost sm" data-act="closeModal">✕</button></div><div class="modal-b" id="mBody"></div><div class="modal-f" id="mFoot"></div></div></div>
 <nav id="tabbar" aria-label="Hızlı menü"></nav>
+<div id="surumBar" role="status"></div>
 <div class="toast" id="toast"></div>
 <div id="print-area"></div>
 <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
@@ -521,6 +532,9 @@ const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağust
    Bina değiştirmek = seçimi kaydedip sayfayı yeniden yüklemek. */
 /* Web kopyasında config.js bulunur; bilgisayardaki dosyada WEB=false ve her şey eskisi gibi çalışır */
 const WEB=!!window.AIDAT_CONFIG;let ME=null;
+/* Her yayında sürüm artırılır; açık sayfalar bu satırı sunucudakiyle karşılaştırıp yenileme bildirimi gösterir */
+const SURUM='1.4';
+const SURUM_NOT=['Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
 const BREG_KEY='aidat-aktif-bina';
 const BINALAR=[
   {id:'b1',ad:'1. Bina',kisa:'Aidat',alt:'',slug:'bina-1',key:'aidat-b1',klasor:null,db:'aidat-b1',tip:'ismerkezi',wk:'b1'},
@@ -934,7 +948,51 @@ function downloadCSV(name,rows){
 }
 function printHTML(html){$('#print-area').innerHTML=html;setTimeout(()=>window.print(),50);}
 /* PDF: Chrome'un yazdırma penceresinde "PDF olarak kaydet" — dosya adı sekme başlığından gelir */
+const MOBIL=()=>matchMedia('(max-width:860px),(pointer:coarse)').matches;
+const betik=(src,sri)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.integrity=sri;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('kitaplik'));};document.head.appendChild(s);});
+async function pdfAraclari(){
+  if(!window.html2canvas)await betik('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H');
+  if(!window.jspdf)await betik('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js','sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/');}
+/* Sayfaya sığmayan belge, yazının ortasından değil boş bir satırdan bölünür */
+function bolmeYeri(cv,bas,boy){const son=bas+boy;if(son>=cv.height)return cv.height;const ara=Math.round(boy*.18),x0=Math.round(cv.width*.06),w=Math.round(cv.width*.88);
+  const d=cv.getContext('2d').getImageData(x0,son-ara,w,ara).data;
+  for(let y=ara-1;y>0;y--){const o=y*w*4;let bos=true;for(let x=0;x<w;x+=2){const q=o+x*4;if(Math.abs(d[q]-d[o])+Math.abs(d[q+1]-d[o+1])+Math.abs(d[q+2]-d[o+2])>24){bos=false;break;}}if(bos)return son-ara+y;}
+  return son;}
+/* Belgeyi gerçek PDF dosyasına ve ekranda gösterilecek sayfa resimlerine çevirir */
+async function pdfUret(html,ilerle,devam){await pdfAraclari();
+  const at=document.createElement('div');at.id='pdfAtolye';at.innerHTML=html;document.body.appendChild(at);
+  try{await Promise.all([...at.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+    const D=[...at.querySelectorAll('.doc')],pdf=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),res=[];
+    for(let i=0;i<D.length;i++){if(!devam())return null;ilerle(i,D.length);
+      const cv=await html2canvas(D[i],{scale:2,backgroundColor:'#ffffff',logging:false,windowWidth:1200,windowHeight:1600,ignoreElements:e=>e.classList?.contains('app')||['modalBg','lock','tabbar','print-area','surumBar'].includes(e.id)});
+      const boy=Math.floor(cv.width*273/186);let y=0;
+      while(y<cv.height-4){const s=bolmeYeri(cv,y,boy),p=document.createElement('canvas');p.width=cv.width;p.height=s-y;p.getContext('2d').drawImage(cv,0,-y);
+        const u=p.toDataURL('image/jpeg',.9);if(res.length)pdf.addPage();pdf.addImage(u,'JPEG',12,12,186,186*p.height/p.width);res.push(u);p.width=0;y=s;}
+      cv.width=0;await new Promise(r=>setTimeout(r));}
+    if(!res.length)throw new Error('bos');
+    return {blob:pdf.output('blob'),res};}
+  finally{at.remove();}}
+let _pdfNo=0;
+async function pdfGoster(html,name){const fn=name.replace(/[\\/:*?"<>|]/g,'-')+'.pdf',no=++_pdfNo;
+  openModal(name,`<div class="pv-bek" role="status"><span id="pvM">Belge hazırlanıyor…</span><div class="track"><div class="fill" id="pvF"></div></div></div>`,`<button class="btn" data-act="closeModal">Vazgeç</button>`,{wide:true,noFocus:true});
+  const devam=()=>no===_pdfNo&&!!$('#pvM')&&$('#modalBg').classList.contains('on');
+  try{const r=await pdfUret(html,(i,n)=>{$('#pvM').textContent=n>1?`Belge hazırlanıyor… ${i+1} / ${n}`:'Belge hazırlanıyor…';$('#pvF').style.width=Math.round((i+.5)/n*100)+'%';},devam);
+    if(!r||!devam())return;
+    const dosya=new File([r.blob],fn,{type:'application/pdf'});let pay=false;try{pay=!!navigator.canShare?.({files:[dosya]});}catch(_){}
+    $('#mBody').innerHTML=`<div class="pv-info"><span>${r.res.length} sayfa · ${kb(r.blob.size)}</span><span>Yakınlaştırmak için dokunun</span></div><div class="pv" id="pv">${r.res.map((u,i)=>`<img src="${u}" alt="${esc(name)}, sayfa ${i+1}">`).join('')}</div>`;
+    $('#mFoot').innerHTML=`<button class="btn" id="pvYaz">${ic('print')}Yazdır</button><a class="btn" id="pvInd" href="${furl(r.blob)}" download="${esc(fn)}">${ic('dl')}İndir</a>${pay?`<button class="btn primary" id="pvPay">Paylaş</button>`:''}`;
+    $('#pv').onclick=e=>{const g=e.target.closest('img');if(!g)return;const v=$('#pv'),b=g.getBoundingClientRect(),ox=(e.clientX-b.left)/b.width,oy=(e.clientY-b.top)/b.height;const y=v.classList.toggle('yakin');
+      const n=g.getBoundingClientRect();v.scrollLeft+=n.left+ox*n.width-innerWidth/2;const kap=$('.modal-bg');kap.scrollTop+=g.getBoundingClientRect().top+oy*g.getBoundingClientRect().height-innerHeight/2;$('.pv-info span:last-child').textContent=y?'Küçültmek için dokunun':'Yakınlaştırmak için dokunun';};
+    $('#pvYaz').onclick=()=>printHTML(html);
+    if(pay)$('#pvPay').onclick=()=>navigator.share({files:[dosya],title:name}).catch(e=>{if(e.name!=='AbortError')toast('Paylaşılamadı; İndir düğmesini kullanın');});}
+  catch(e){console.warn(e);if(!devam())return;$('#mBody').innerHTML=`<div class="alert warn"><div><b>PDF hazırlanamadı.</b> İnternet bağlantınızı kontrol edip yeniden deneyin.</div></div>`;
+    $('#mFoot').innerHTML=`<button class="btn" id="pvYaz">${ic('print')}Yazdır</button><button class="btn primary" id="pvTek">Yeniden dene</button>`;$('#pvYaz').onclick=()=>printHTML(html);$('#pvTek').onclick=()=>pdfGoster(html,name);}}
+/* Telefonda belge önizlemesine dokununca PDF ekranı açılır */
+document.addEventListener('click',e=>{const d=e.target.closest('#content .doc');if(!d||!MOBIL()||e.target.closest('a,button,input,[data-act]'))return;
+  const t=d.querySelector('.doc-type .tt')?.textContent.trim()||'Belge',k=d.querySelector('.party .v')?.textContent.trim();const ek=[...(d.parentElement?.querySelectorAll('.doc.ek')||[])].filter(x=>x!==d);
+  pdfGoster(d.outerHTML+(d.closest('#rPrev')?ek.map(x=>x.outerHTML).join(''):''),t+(k?' - '+k:''));});
 function savePDF(html,name){
+  if(MOBIL()){pdfGoster(html,name);return;}
   const fn=name.replace(/[\\/:*?"<>|]/g,'-');
   const go=()=>{const old=document.title;document.title=fn;
     const back=()=>{document.title=old;window.removeEventListener('afterprint',back);};window.addEventListener('afterprint',back);printHTML(html);};
@@ -1328,7 +1386,7 @@ PAGES['belgeler']=([key,tsel])=>{
   const ids=S.tenants.filter(t=>billData(t.id,key)).map(t=>t.id);
   const sel=tsel?[tsel]:ids;
   setTop('Belgeler & Bildirimler','Aidat bildirimlerini yazdırın veya kiracılara gönderilecek mesaj metnini kopyalayın.',
-    `<button class="btn" data-act="pdfBills" data-key="${key}" data-t="${tsel}" title="PDF olarak kaydet">PDF${sel.length>1?' ('+sel.length+')':''}</button><button class="btn primary" data-act="printBills" data-key="${key}" data-t="${tsel}">${ic('print')}${sel.length>1?sel.length+' bildirimi yazdır':'Yazdır'}</button>`);
+    `<button class="btn" data-act="pdfBills" data-key="${key}" data-t="${tsel}" title="PDF olarak kaydet">${MOBIL()?'PDF aç':'PDF'}${sel.length>1?' ('+sel.length+')':''}</button><button class="btn primary" data-act="printBills" data-key="${key}" data-t="${tsel}">${ic('print')}${sel.length>1?sel.length+' bildirimi yazdır':'Yazdır'}</button>`);
   const p=S.periods[key];
   $('#content').innerHTML=`<div class="card"><div class="card-b row">
     <label class="f">Dönem<select data-chg="docKey">${keys.map(k=>`<option value="${k}" ${k===key?'selected':''}>${pLabel(k)} ${S.periods[k]?.status==='taslak'?'(taslak)':''}</option>`).join('')}</select></label>
@@ -1358,7 +1416,7 @@ function sendList(key,ids){
         ${t.eposta?`<button class="btn sm" data-act="sendMail" data-id="${id}" data-key="${key}">E-posta</button>`:''}
         <button class="btn sm" data-act="copyMsg" data-id="${id}" data-key="${key}" title="Mesajı kopyala">${ic('copy')}</button>
         <button class="btn sm" data-act="printBill" data-id="${id}" data-key="${key}" title="Yazdır">${ic('print')}</button>
-        <button class="btn sm pdf" data-act="pdfBill" data-id="${id}" data-key="${key}" title="PDF olarak kaydet">PDF</button></td></tr>`;}).join('')}
+        <button class="btn sm pdf" data-act="pdfBill" data-id="${id}" data-key="${key}" title="PDF olarak kaydet">${MOBIL()?'PDF aç':'PDF'}</button></td></tr>`;}).join('')}
     </tbody></table></div>
     <div class="card-b small muted">WhatsApp düğmesi mesajı hazır olarak WhatsApp'ta açar; göndermeyi siz yaparsınız. Düğmeye bastığınız kiracı “gönderildi” olarak işaretlenir.</div></div>`;
 }
@@ -2029,11 +2087,12 @@ function addFisModal(files,preset={}){
 async function viewFis(id){
   const f=fisList().find(x=>x.id===id);if(!f)return;
   let r=null;try{r=await fisRecord(f);}catch(_){}
-  const media=!r?'<div class="empty">Resim bu bilgisayarda bulunamadı (yedekten yüklenmemiş olabilir).</div>':f.mime==='application/pdf'?`<embed src="${furl(r.blob)}" type="application/pdf" style="width:100%;height:60vh;border:0"><a class="btn sm" href="${furl(r.blob)}" target="_blank" style="margin-top:8px">PDF'i yeni sekmede aç</a>`:`<a href="${furl(r.blob)}" target="_blank" title="Yeni sekmede tam boy aç"><img src="${furl(r.blob)}" class="fis-big" alt=""></a>`;
+  const media=!r?'<div class="empty">Resim bu bilgisayarda bulunamadı (yedekten yüklenmemiş olabilir).</div>':f.mime==='application/pdf'&&MOBIL()?`<div class="pv" id="fisPv"><div class="pv-bek">PDF açılıyor…</div></div>`:f.mime==='application/pdf'?`<embed src="${furl(r.blob)}" type="application/pdf" style="width:100%;height:60vh;border:0"><a class="btn sm" href="${furl(r.blob)}" target="_blank" style="margin-top:8px">PDF'i yeni sekmede aç</a>`:`<a href="${furl(r.blob)}" target="_blank" title="Yeni sekmede tam boy aç"><img src="${furl(r.blob)}" class="fis-big" alt=""></a>`;
   openModal(f.aciklama||itemName(f.itemId)||f.ad||'Belge',`<div class="fis-view"><div>${media}</div><div>${fisFields(f,false)}
     <div class="small muted" style="margin-top:10px">Dosya: ${esc(f.ad||'')} · ${kb(f.boyut||0)} · Eklenme ${dfmt((f.eklenme||'').slice(0,10))}</div></div></div>`,
     `<button class="btn danger" data-act="delFis" data-id="${id}">Sil</button>${r?`<a class="btn" href="${furl(r.blob)}" download="${esc((f.aciklama||f.ad||'belge').replace(/[\\/:*?"<>|]/g,'-'))}${f.mime==='application/pdf'?'.pdf':'.jpg'}">${ic('dl')}İndir</a>`:''}<div class="grow"></div><button class="btn" data-act="closeModal">Kapat</button><button class="btn primary" data-act="modalSave">Kaydet</button>`,
     {wide:true,noFocus:true,save:()=>{Object.assign(f,readFisFields(false));save();closeModal();toast('Belge güncellendi');route();}});
+  const pv=$('#fisPv');if(pv&&r){const pg=await renderPdfPages(r.blob);if(pv.isConnected)pv.innerHTML=pg?.length?pg.map((u,i)=>`<img src="${u}" alt="Sayfa ${i+1}">`).join(''):'<div class="pv-bek">PDF burada açılamadı. Aşağıdaki İndir düğmesini kullanın.</div>';pv.onclick=e=>{if(e.target.tagName==='IMG')pv.classList.toggle('yakin');};}
 }
 async function fisExportData(){
   const all=await idb.fall().catch(()=>[]);const toURL=b=>new Promise(res=>{if(!b)return res(null);const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(b);});
@@ -2872,7 +2931,7 @@ async function webDosyaIndir(){save(true);toast('Aktarım dosyası hazırlanıyo
 /* ===================== Web sürümü: giriş, yetki, eşitleme =====================
    Yalnızca config.js bulunan web kopyasında çalışır. Veri Supabase'de durur; asıl yetki kontrolü veritabanındadır.
    Veriler cihazda saklanmaz; yalnızca henüz gönderilemeyen değişiklik geçici olarak tutulur. */
-const IZLE=new Set('go closeModal toggleMenu viewFis docView pvTab arsivView arsivPrint arsivReceipt copyMsg csvPeriod csvYillik kasaCSV kasaF obAc pdfBill pdfBills pdfReceipt printBill printBills printReceipt printStatement raporPdf raporPrint butcePdf butcePrint webCik webSifre webSifreKaydet'.split(' '));
+const IZLE=new Set('go closeModal toggleMenu viewFis docView pvTab arsivView arsivPrint arsivReceipt copyMsg csvPeriod csvYillik kasaCSV kasaF obAc pdfBill pdfBills pdfReceipt printBill printBills printReceipt printStatement raporPdf raporPrint butcePdf butcePrint webCik webSifre webSifreKaydet webSurum webSurumBak webSurumNot webSurumKapat'.split(' '));
 const IZLE_CHG=new Set('arsivAll arsivYear cariAll dashYear docKey docT donemYear fisF kasaAy payFilter raporAy'.split(' '));
 const YONET=new Set('resetSeed importJSON webAktarSec webKisiEkle webKisiAd webKisi webKisiSifre webRol webSifreYeni webKopya webKayitlar webGecmis webGeriAl'.split(' '));
 const ROL={admin:'Yönetici',editor:'Yazabilir',viewer:'Yalnız görür'};
@@ -2956,7 +3015,7 @@ async function webAc(){if(!await profilOku())return false;
   webBaslat();return true;}
 function webBaslat(){document.body.classList.remove('locked');$('#lock').innerHTML='';unlocked=true;
   binaYaz();if(location.hash&&location.hash!=='#/')history.replaceState(null,'','#/');renderFoot();route();syncYaz();if(DEG)webDegisti();
-  clearInterval(pollT);pollT=setInterval(webYokla,20000);}
+  clearInterval(pollT);pollT=setInterval(webYokla,20000);surumIlk();}
 /* 30 dakika kullanılmayan cihazda oturum kapanır; zaman bütün sekmelerde ortaktır */
 const BOSTA=30*60000;let sonYaz=0;
 const sonHareket=()=>{try{return +localStorage.getItem(SON)||0;}catch(_){return 0;}};
@@ -2977,7 +3036,7 @@ const webIdb={get:async()=>null,set:async()=>{},del:async()=>{},fclear:async()=>
   fdel:async id=>{FC.delete(id);await fisDepo().remove([BINA.wk+'/'+id,BINA.wk+'/'+id+'_k']);}};
 async function webKucuk(f){const c=FC.get(f.id);if(c?.thumb||c?.blob)return c;const {data}=await fisDepo().download(BINA.wk+'/'+f.id+'_k');if(!data)return webIdb.fget(f.id);const r={...c,id:f.id,mime:f.mime,thumb:fisTur(data,'image/jpeg')};FC.set(f.id,r);return r;}
 /* Ayarlar kartları */
-function webKart(){return `<div class="card" data-web><div class="card-h"><h3>Hesabım</h3><span class="tag info">${ROL[ME?.role]||''}</span></div><div class="card-b"><p style="margin:0 0 12px"><b>${esc(ME?.name||'')}</b><br><span class="muted">${esc(ME?.email||'')}</span></p><div class="row"><button class="btn" data-act="webSifre">${ic('lock')}Şifremi değiştir</button><button class="btn" data-act="webCik">Çıkış yap</button></div></div></div>
+function webKart(){return `<div class="card" data-web><div class="card-h"><h3>Hesabım</h3><span class="tag info">${ROL[ME?.role]||''}</span></div><div class="card-b"><p style="margin:0 0 12px"><b>${esc(ME?.name||'')}</b><br><span class="muted">${esc(ME?.email||'')}</span></p><div class="row"><button class="btn" data-act="webSifre">${ic('lock')}Şifremi değiştir</button><button class="btn" data-act="webCik">Çıkış yap</button></div><div class="sep"></div><div class="row"><span class="small muted">Program sürümü <b>${SURUM}</b></span><button class="btn sm" data-act="webSurumBak">Güncelleme denetle</button><button class="btn sm ghost" data-act="webSurumNot">Yenilikler</button></div></div></div>
   ${canEdit()?`<div class="card" data-web><div class="card-h"><h3>Yedek</h3></div><div class="card-b"><p class="small muted" style="margin-top:0">Verileriniz internette saklanıyor ve her değişiklikten önceki hâli tutuluyor. Yine de ayda bir bilgisayarınıza yedek indirin. Yedek yalnızca seçili binayı (<b>${esc(BINA.ad)}</b>) içerir.</p>
     <div class="row"><button class="btn" data-act="exportJSON">${ic('dl')}Yedek indir (.json)</button><button class="btn" data-act="webGecmis">Kayıt geçmişi</button><button class="btn" data-act="webAktarSec">Yedek / aktarım dosyası yükle</button></div></div></div>`:''}`;}
 function webSifreModal(){openModal('Şifremi değiştir',`<div class="fgrid" data-web><label class="f full">Mevcut şifre<input type="password" id="ws0" autocomplete="current-password"></label><label class="f">Yeni şifre<input type="password" id="ws1" autocomplete="new-password"></label><label class="f">Yeni şifre (tekrar)<input type="password" id="ws2" autocomplete="new-password"></label></div><p class="small muted">En az 8 karakter, harf ve rakam içermeli. Şirket Muhasebe'ye de aynı hesapla giriyorsanız oradaki şifreniz de değişir.</p>`,`<button class="btn" data-act="closeModal">Vazgeç</button><button class="btn primary" data-act="webSifreKaydet">Kaydet</button>`);}
@@ -3032,7 +3091,21 @@ Object.assign(ACT,{webDosya:webDosyaIndir,webCik,webSifre:webSifreModal,webSifre
   webKisiAd:el=>{const id=el.dataset.id,u=KISI.find(x=>x.id===id);openModal('Adını değiştir',`<label class="f">Ad soyad<input id="wkA" value="${esc(u.name)}"></label>`,undefined,{save:()=>{const v=$('#wkA').value.trim();if(v)kisiGuncelle(id,{p_name:v});}});},
   webKisiSifre:el=>{const u=KISI.find(x=>x.id===el.dataset.id);confirmBox(`<b>${esc(u.name||u.email)}</b> için yeni geçici şifre belirlensin mi? Eski şifresi geçersiz olur.`,async()=>{const s=yeniSifre();try{await rq(SB.rpc('aidat_sifre_ver',{p_id:u.id,p_password:s}));girisBilgisi('Şifre belirlendi',`<b>${esc(u.name)}</b> için yeni geçici şifre hazır.`,u.email,s);}catch(e){toast(e.message);}},'Şifre belirle',false);}});
 CHG.webRol=el=>kisiGuncelle(el.dataset.id,{p_role:el.value});
-async function webYukle(){const C=window.AIDAT_CONFIG;if(!C.url||!C.key||!window.supabase){webKutu(`<h2>Kurulum tamamlanmadı</h2><p class="muted">${window.supabase?'config.js dosyasına Supabase adresi ve anahtarı yazılmalı.':'Bağlantı kurulamadı. İnternetinizi kontrol edip sayfayı yenileyin.'}</p>`);return;}
+/* Sürüm denetimi: sunucudaki sayfanın sürümü daha yeniyse yenileme bildirimi gösterir */
+let surumZ=0,surumYeni='';
+const surumSayi=s=>s.split('.').reduce((a,x)=>a*1000+(+x||0),0);
+async function surumBak(elle){if(!elle&&Date.now()-surumZ<10*60000)return;surumZ=Date.now();
+  try{const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);const m=(await r.text()).match(/const SURUM='([\d.]+)'/);
+    if(m&&surumSayi(m[1])>surumSayi(SURUM)){surumYeni=m[1];surumGoster(`<div class="grow"><b>Yeni sürüm hazır (${m[1]})</b>Kayıtlarınız etkilenmez.</div><button class="btn sm ghost" data-act="webSurumKapat">Sonra</button><button class="btn sm" data-act="webSurum">Yenile</button>`);}
+    else if(elle)toast('En güncel sürümü kullanıyorsunuz ('+SURUM+')');}
+  catch(e){surumZ=0;if(elle)toast('Denetlenemedi, internetinizi kontrol edin');}}
+function surumGoster(h){const b=$('#surumBar');b.innerHTML=h;b.classList.add('on');}
+function surumIlk(){try{if(localStorage.getItem('aidat-surum')===SURUM)return;localStorage.setItem('aidat-surum',SURUM);}catch(_){return;}
+  if(!surumYeni)surumGoster(`<div class="grow"><b>Sürüm ${SURUM} yüklendi</b></div><button class="btn sm ghost" data-act="webSurumKapat">Kapat</button><button class="btn sm" data-act="webSurumNot">Yenilikler</button>`);}
+Object.assign(ACT,{webSurumBak:()=>surumBak(true),webSurumKapat:()=>$('#surumBar').classList.remove('on'),
+  webSurumNot:()=>{$('#surumBar').classList.remove('on');openModal('Sürüm '+SURUM+' yenilikleri',`<ul style="margin:0;padding-left:20px;line-height:1.7">${SURUM_NOT.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`,`<button class="btn primary" data-act="closeModal">Tamam</button>`,{noFocus:true});},
+  webSurum:async()=>{if(ME&&S){await webGonder();if(DEG&&canEdit()){toast('Son değişiklik henüz kaydedilemedi, birazdan yeniden deneyin');return;}}YENILE=true;location.reload();}});
+async function webYukle(){surumBak();setInterval(surumBak,30*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)surumBak();});const C=window.AIDAT_CONFIG;if(!C.url||!C.key||!window.supabase){webKutu(`<h2>Kurulum tamamlanmadı</h2><p class="muted">${window.supabase?'config.js dosyasına Supabase adresi ve anahtarı yazılmalı.':'Bağlantı kurulamadı. İnternetinizi kontrol edip sayfayı yenileyin.'}</p>`);return;}
   SB=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'aidat-auth'}});
   webKutu('<h2>Aidat Yönetimi</h2><p class="muted">Yükleniyor…</p>');
   try{const {data:{session}}=await SB.auth.getSession();if(session&&bostaMi()){await cikisYap();try{localStorage.removeItem(SON);}catch(_){}webGiris('30 dakika işlem yapılmadığı için oturum kapandı.');}else if(session)await webAc();else webGiris();}catch(e){console.warn(e);webTemizle();webGiris('Bağlantı kurulamadı. İnternetinizi kontrol edin.');}}
