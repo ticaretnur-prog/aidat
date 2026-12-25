@@ -7,11 +7,11 @@
 <script>if(self!==top){document.documentElement.style.display='none';throw new Error('cerceve');}</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0f5c45">
 <meta name="apple-mobile-web-app-title" content="Aidat">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <script src="config.js"></script>
 <script>window.AIDAT_CONFIG=window.AIDAT_CONFIG||{};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
@@ -323,6 +323,54 @@ a.step:hover{border-color:var(--brand)}
   table.t.mc tfoot tr{background:#f5f8f6}
   table.t.mc tr.pay-sub{padding-top:0;border-bottom:0}table.t.mc tr.pay-head{border-bottom:0}table.t.mc tr.pay-sub.last{border-bottom:1px solid var(--line)}
 }
+.m-hero,#mBina{display:none}
+/* ---- Telefon / tablet teması: yeşil başlık, yuvarlak beyaz kartlar ---- */
+@media screen and (max-width:860px){
+  :root{--brand:#0f5c45;--brand2:#17765a;--brand-soft:#e1f3ea;--bg:#f0f5f2;--line:#e2e9e5;--radius:16px;--shadow:0 1px 3px rgba(15,60,45,.06)}
+  .top{background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;border-radius:0 0 22px 22px;gap:10px 12px;align-items:center}
+  .top h1{font-size:20px}.top .sub{color:#c8e8da;font-size:12.5px}.top .sub a{color:#fff;text-decoration:underline}
+  .top .menu-btn{display:none}
+  .top .sync.on{color:#dff3ea}.top .sync::before{background:#7fe0b4}.top .sync.wait::before{background:#f2b84b}.top .sync.err{color:#ffd9d3}.top .sync.err::before{background:#ff9d8f}
+  #pgActions{scrollbar-width:none}#pgActions::-webkit-scrollbar{display:none}#pgActions:empty{display:none}
+  .top .btn,.top select{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}.top select option{color:#14251e;background:#fff}
+  .top .btn:hover{background:rgba(255,255,255,.22)}.top .btn.primary{background:#fff;color:var(--brand)}.top .btn.danger{color:#ffd9d3}
+  .top .muted,.top .small,.top .hint{color:#c8e8da}
+  .content{padding-top:16px}
+  .card{border-color:transparent}.card-h{padding:15px 16px 11px;border-bottom-color:transparent}.card-h h3{font-size:15.5px}
+  .btn{border-radius:12px}.btn.sm{border-radius:10px}input,select,textarea{border-radius:12px;border-color:#d5dfda}input[type=checkbox]{border-radius:4px}
+  .kpi.accent,.kpi.bad,.kpi.info,.kpi.warn{border-top:0}.kpi.bad .v{color:var(--bad)}.kpi.accent .v{color:var(--brand)}
+  .alert{border-radius:14px}.tag{border-radius:20px}.step{border-radius:14px;border-color:transparent}
+  .toast{border-radius:14px}
+  .fis{border-radius:14px}.tp-s{border-radius:12px}
+  /* Ana ekran */
+  body.pg-ana .top{border-radius:0;padding-bottom:6px}
+  body.pg-ana .top>.grow,body.pg-ana .top>div:not(#pgActions):not(.sync),body.pg-ana #pgActions{display:none}
+  body.pg-ana .top #mBina{display:block;flex:0 1 auto;max-width:66%;background-color:transparent;padding-left:0;font-size:18px!important;font-weight:650;text-overflow:ellipsis}
+  body.pg-ana .top .sync{margin-left:auto}
+  body.pg-ana .content{padding-top:0}
+  .m-hero{display:block;margin-bottom:14px}
+  .mh-g{background:var(--brand);color:#fff;margin:-2px -14px 0;padding:12px 18px 62px;border-radius:0 0 24px 24px}
+  .mh-g .l{color:#c8e8da;font-size:13.5px}.mh-g .v{font-size:34px;font-weight:700;letter-spacing:-.8px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .mh-g .track{height:8px;border-radius:5px;background:rgba(255,255,255,.2);margin:10px 0 7px;overflow:hidden}.mh-g .fill{height:100%;border-radius:5px;background:#f2b84b}
+  .mh-g .alt{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#dff3ea}
+  .mh-q{background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(15,60,45,.1);margin-top:-44px;padding:14px 6px 11px;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+  .mh-q a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;min-height:44px}
+  .mh-q i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}.mh-q svg{width:22px;height:22px}
+  .mh-l{margin-top:14px}.mh-l a.k{display:flex;align-items:center;gap:12px;padding:11px 16px;color:var(--ink);border-top:1px solid var(--line2)}
+  .mh-l .av{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--bad-soft);color:var(--bad);font-weight:700;font-size:13px}
+  .mh-l .ad{flex:1;min-width:0;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mh-l .ad div{font-weight:400}.mh-l .tu{font-weight:700;color:var(--bad);font-variant-numeric:tabular-nums}
+  .masa{display:none!important}
+  /* Alt menü */
+  #tabbar{border-top:0;border-radius:20px 20px 0 0;box-shadow:0 -4px 18px rgba(15,60,45,.09);padding-top:7px}
+  #tabbar a.on{background:transparent}#tabbar a.on svg{fill:var(--brand-soft)}
+  #tabbar a.arti{padding:0;justify-content:center}#tabbar a.arti span{width:50px;height:50px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;margin-top:-20px;box-shadow:0 0 0 5px #fff}#tabbar a.arti svg{width:26px;height:26px;stroke-width:2.2;fill:none}
+  .side{background:#0b4534}.nav a{border-radius:12px}
+}
+@media screen and (max-width:640px){
+  .modal-h{background:var(--brand);color:#fff;border-bottom:0}.modal-h h3{font-size:17px}.modal-h .btn,.modal-h button{color:#fff!important;background:rgba(255,255,255,.14);border-color:transparent}
+  .tp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tp-s{padding:11px}.tp-s .v{font-size:16px}
+  .modal-f{background:#fff;box-shadow:0 -4px 14px rgba(15,60,45,.07);border-top:0}
+}
 /* Documents */
 #print-area{display:none}
 .doc{--dg:#12382b;--dm:#1d6a4e;--gold:#b8924a;--ln:#e3e9e6;position:relative;background:#fff;border:1px solid #d3dbd7;border-radius:4px;margin:0 auto 18px;max-width:780px;color:#1c2622;font-size:11.8px;line-height:1.45;overflow:hidden;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -451,7 +499,7 @@ a.step:hover{border-color:var(--brand)}
     <div class="side-foot" id="sideFoot"></div>
   </aside>
   <main class="main">
-    <div class="top"><button class="btn menu-btn" data-act="toggleMenu" aria-label="Menü">☰</button><div class="grow"><h1 id="pgTitle"></h1><div class="sub" id="pgSub"></div></div><span class="sync" id="syncDurum" role="status"></span><div class="row" id="pgActions"></div></div>
+    <div class="top"><button class="btn menu-btn" data-act="toggleMenu" aria-label="Menü">☰</button><div class="grow"><h1 id="pgTitle"></h1><div class="sub" id="pgSub"></div></div><select id="mBina" aria-label="Bina seç"></select><span class="sync" id="syncDurum" role="status"></span><div class="row" id="pgActions"></div></div>
     <div id="banner"></div>
     <div class="content" id="content"></div>
   </main>
@@ -787,8 +835,15 @@ function renderNav(page){
   $('#nav').innerHTML=NAV.filter(n=>!n||!GIZLI.includes(n[0])).map(n=>n?`<a href="#/${n[0]}" class="${page===n[0]?'on':''}">${ic(n[2])}${n[1]}${n[0]==='personel'&&bCnt?`<span class="nbadge${bLate?' bad':''}" title="Yaklaşan / geciken bordro ödemesi">${bCnt}</span>`:''}${n[0]==='kasa'&&kCnt?`<span class="nbadge bad" title="Son ödeme günü geçmiş, aidatını ödemeyen kiracı">${kCnt}</span>`:''}</a>`:'<div class="nav-h">Tanımlar</div>').join('');
 }
 /* Telefonda alttaki hızlı menü */
-function renderTabbar(page){const T=[['','Genel','home'],['donem','Tahakkuk','calc'],['tahsilat','Tahsilat','cash'],['cari','Cariler','users']];
-  $('#tabbar').innerHTML=T.map(([p,a,i])=>`<a href="#/${p}" class="${page===p?'on':''}"${page===p?' aria-current="page"':''}>${ic(i)}${a}</a>`).join('')+`<a href="#" data-act="toggleMenu" class="${T.some(t=>t[0]===page)?'':'on'}">${ic('list')}Menü</a>`;}
+function renderTabbar(page){const izler=WEB&&!canEdit();const T=[['','Genel','home'],['donem','Tahakkuk','calc'],['tahsilat','Tahsilat','cash'],['cari','Cariler','users']];document.body.classList.toggle('pg-ana',!page||!PAGES[page]||GIZLI.includes(page));
+  $('#tabbar').innerHTML=T.map(([p,a,i])=>p==='tahsilat'&&!izler?`<a href="#/tahsilat/yeni" class="arti" aria-label="Yeni tahsilat gir"><span>${ic('plus')}</span></a>`:`<a href="#/${p}" class="${page===p?'on':''}"${page===p?' aria-current="page"':''}>${ic(i)}${a}</a>`).join('')+`<a href="#" data-act="toggleMenu" class="${T.some(t=>t[0]===page&&(t[0]!=='tahsilat'||izler))?'':'on'}">${ic('list')}Menü</a>`;}
+/* Telefon ana ekranı: toplanan aidat, hızlı işlemler, borçlular (bilgisayarda gizli) */
+function mobilAna(B){const ck=S.charges.map(c=>c.donem).sort().pop();let t=0,pd=0,n=0,tam=0;
+  if(ck)B.forEach(({L})=>{const c=monthCell(L,ck);if(c&&c.t>0.004){t+=c.t;pd+=c.p;n++;if(c.p>=c.t-0.5)tam++;}});
+  const o=t?Math.min(100,pd/t*100):0,bor=B.filter(b=>b.L.bakiye>0.5).sort((a,b)=>b.L.bakiye-a.L.bakiye);
+  return `<div class="m-hero"><div class="mh-g">${ck?`<div class="l">${pLabel(ck)} aidatından toplanan</div><div class="v">${tl(pd)}</div><div class="track"><div class="fill" style="width:${o.toFixed(1)}%"></div></div><div class="alt"><span>%${Math.floor(o)} toplandı · ${tam}/${n} kişi</span><span>Kalan ${tl(Math.max(0,t-pd))}</span></div>`:`<div class="l">Henüz kesinleşmiş tahakkuk yok</div><div class="v">${tl(0)}</div>`}</div>
+    <div class="mh-q"><a href="#/tahsilat"><i>${ic('cash')}</i>Tahsilatlar</a>${WEB&&!canEdit()?`<a href="#/fisler"><i>${ic('receipt')}</i>Fişler</a>`:`<a data-act="addFis" data-key="${latestKey()}" role="button" tabindex="0"><i>${ic('camera')}</i>Fiş ekle</a>`}<a href="#/belgeler"><i>${ic('doc')}</i>Bildirim</a><a href="#/rapor"><i>${ic('pie')}</i>Rapor</a></div>
+    <div class="card mh-l"><div class="card-h"><h3>Borçlular</h3>${bor.length?`<a href="#/cari" class="small">${bor.length} kişi · Tümü</a>`:''}</div>${bor.slice(0,5).map(b=>`<a class="k" href="#/cari/${b.t.id}"><span class="av">${esc(initials(b.t.ad).slice(0,2))}</span><span class="ad">${esc(b.t.ad)}<div class="small muted">${(d=>d&&d.days>0?d.days+' gün gecikme':'Vadesi gelmedi')(overdue(b.L))}</div></span><span class="tu">${tl(b.L.bakiye)}</span></a>`).join('')||'<div class="empty">Borçlu kiracı yok, herkes ödedi.</div>'}</div></div>`;}
 function renderFoot(){
   const el=$('#sideFoot');if(!el||!S)return;
   if(WEB){el.innerHTML=ME?`<div><b style="color:#fff">${esc(ME.name||ME.email)}</b><br>${ROL[ME.role]||''}</div><div style="margin-top:8px"><a href="#" data-act="webCik" style="color:#fff;display:inline-flex;gap:6px;align-items:center;padding:6px 0">${ic('lock').replace('<svg','<svg style="width:14px;height:14px"')}Çıkış yap</a></div>`:'';syncYaz();return;}
@@ -939,7 +994,7 @@ PAGES['']=()=>{
   let exp='';
   if(m){const mx=Math.max(...m.items.map(i=>m.itemTotals[i.id]||0),1);
     exp=m.items.filter(i=>m.itemTotals[i.id]).sort((a,b)=>m.itemTotals[b.id]-m.itemTotals[a.id]).map(i=>`<div class="hbar"><div class="nm" title="${esc(i.ad)}">${esc(i.ad)}</div><div class="track"><div class="fill" style="width:${(m.itemTotals[i.id]/mx*100).toFixed(1)}%"></div></div><div class="r" style="text-align:right">${tl(m.itemTotals[i.id])}</div></div>`).join('');}
-  $('#content').innerHTML=`
+  $('#content').innerHTML=`${mobilAna(B)}
   <div class="grid g4">
     <div class="card kpi accent"><div class="l">${pLabel(lk)} tahakkuku</div><div class="v">${tl(pt.total)}</div><div class="s">${pt.draft?'<span class="tag warn">Taslak — henüz kesinleşmedi</span>':S.charges.some(c=>c.donem===lk)?'<span class="tag ok">Kesinleşti</span>':'<span class="tag gray">Henüz açılmadı</span>'}</div></div>
     <div class="card kpi bad"><div class="l">Toplam alacak (açık bakiye)</div><div class="v">${tl(totDebt)}</div><div class="s">${debt.length} kiracının borcu var</div></div>
@@ -961,7 +1016,7 @@ PAGES['']=()=>{
         ${st(`${y} yılı toplam`,tl(yPay),`${pIn(p=>p.tarih.startsWith(y+'-')).length} ödeme`)}
         ${st('Bugüne kadar toplam',tl(allP),`${S.payments.length} ödeme`)}
       </div>
-      ${t?`<div class="tp-bar"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span><b>${pLabel(ck)} aidatı:</b> ${tl(pd)} toplandı / ${tl(t)} tahakkuk</span><span class="small muted">${tam} / ${ode} kiracı tam ödedi · kalan <b style="color:${t-pd>0.5?'var(--bad)':'var(--brand)'}">${tl(Math.max(0,t-pd))}</b></span></div>
+      ${t?`<div class="tp-bar masa"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span><b>${pLabel(ck)} aidatı:</b> ${tl(pd)} toplandı / ${tl(t)} tahakkuk</span><span class="small muted">${tam} / ${ode} kiracı tam ödedi · kalan <b style="color:${t-pd>0.5?'var(--bad)':'var(--brand)'}">${tl(Math.max(0,t-pd))}</b></span></div>
         <div class="track"><div class="fill" style="width:${oran.toFixed(1)}%"></div></div><div class="small muted" style="text-align:right">%${Math.round(oran)} tahsil edildi</div></div>`:''}
     </div></div>`;})()}
   ${(()=>{const td=todoItems(),dn=doneItems();return `<div class="grid ${dn.length?'g2':''}" style="margin-top:16px;align-items:start">${td.length?`<div class="card"><div class="card-h"><h3>Yapılacaklar</h3><span class="hint">${td.length} madde</span></div>
@@ -971,7 +1026,7 @@ PAGES['']=()=>{
     <div class="todo done">${dn.map(x=>`<a class="todo-i" href="${x.h}"><span class="tag ok">✓ ${x.s}</span><div class="grow">${x.t}</div><span class="small muted" style="white-space:nowrap">${dfmt(x.d)}</span></a>`).join('')}</div></div>`:''}</div>`;})()}
   <div class="grid g21" style="margin-top:16px">
     <div class="card"><div class="card-h"><h3>Aylık tahakkuk ve tahsilat — ${y}</h3><div class="legend"><span><i style="background:#1d6a4e"></i>Tahakkuk</span><span><i style="background:#9fcfb7"></i>Tahsilat</span></div></div><div class="card-b chart">${barChart(months)}</div></div>
-    <div class="card"><div class="card-h"><h3>Borçlu kiracılar</h3><a href="#/cari" class="small">Tümü →</a></div>
+    <div class="card masa"><div class="card-h"><h3>Borçlu kiracılar</h3><a href="#/cari" class="small">Tümü →</a></div>
       ${debt.length?`<table class="t"><tbody>${debt.sort((a,b)=>b.L.bakiye-a.L.bakiye).map(b=>`<tr class="click" data-act="go" data-href="#/cari/${b.t.id}"><td>${esc(b.t.ad)}<div class="small muted">${overdueText(b.L)||unitsLabel(unitsOf(b.t.id),b.t.id)}</div></td><td class="r"><div class="pos">${tl(b.L.bakiye)}</div><button class="btn sm" style="margin-top:3px" data-act="newPay" data-tid="${b.t.id}">Tahsilat</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Borçlu kiracı yok 🎉</div>'}
     </div>
   </div>
@@ -2986,9 +3041,10 @@ if(WEB){document.addEventListener('visibilitychange',()=>{if(!ME)return;if(docum
 $('#sideLogo').innerHTML=LOGO_SVG;
 function binaYaz(){$('#sideAd').innerHTML=esc(BINA.kisa)+'<span style="color:#5fd39f">.</span>';$('#sideAlt').textContent=BINA.alt+' · Aidat Yönetimi';
   document.title=BINA.ad+' — Aidat Yönetimi';
-  $('#binaSec').innerHTML=BINALAR.map(b=>`<option value="${b.id}" ${b.id===BINA.id?'selected':''}>${esc(b.ad)}</option>`).join('');}
+  $('#mBina').innerHTML=$('#binaSec').innerHTML=BINALAR.map(b=>`<option value="${b.id}" ${b.id===BINA.id?'selected':''}>${esc(b.ad)}</option>`).join('');}
 binaYaz();
 $('#binaSec').onchange=e=>binaDegistir(e.target.value);
+$('#mBina').onchange=async e=>{await binaDegistir(e.target.value);e.target.value=BINA.id;};
 {const fav=document.createElement('link');fav.rel='icon';fav.href='data:image/svg+xml,'+encodeURIComponent(LOGO_SVG);document.head.appendChild(fav);}
 if(WEB)webYukle();else{load();renderFoot();if(authOn())showLock();else{unlocked=true;route();}initDir();}
 </script>
