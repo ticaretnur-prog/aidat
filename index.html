@@ -222,6 +222,15 @@ body.locked #lock{display:flex;position:fixed;inset:0;align-items:center;justify
 .clip{font-size:11.5px;background:var(--info-soft);color:var(--info);border-radius:10px;padding:1px 7px;margin-left:6px;font-weight:600}
 .clip.nofis{background:transparent;border:1px dashed #d9a35a;color:#a8650f;cursor:pointer}
 @media (max-width:860px){.fis-view{grid-template-columns:1fr}.fis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}.fis-img{height:120px}}
+/* Onay Bekleyenler */
+.on-l{display:grid;gap:12px;max-width:860px}.on-l h3.on-h{margin:14px 0 0;font-size:15px}
+.on-k{padding:16px 18px;border-left:4px solid #e39a35}.on-k.bad{border-left-color:var(--bad)}
+.on-k .ust{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.on-k .ust b{font-size:15px}.on-k .tut{font-weight:700;font-size:16px;white-space:nowrap}
+.on-k .mt{margin:10px 0 0;font-size:13.5px;line-height:1.55}.on-k .uy{margin-top:10px}
+.on-k details{margin-top:10px;font-size:13px}.on-k summary{cursor:pointer;color:var(--brand);font-weight:600;padding:4px 0}
+.on-k pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f3f7f5;border-radius:10px;padding:12px;margin:6px 0 0}
+.on-k .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.on-s{display:flex;align-items:center;gap:12px;background:#fff6e6;color:#6d4708;border-radius:16px;padding:13px 16px;margin-top:12px;text-decoration:none;font-size:14px}.on-s span{margin-left:auto;font-weight:700;white-space:nowrap}
 /* Yapılacaklar */
 .todo{padding:6px 0}
 .todo-i{display:flex;align-items:center;gap:12px;padding:9px 16px;border-bottom:1px solid var(--line2);font-size:13.5px}
@@ -535,9 +544,9 @@ const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağust
 /* Web kopyasında config.js bulunur; bilgisayardaki dosyada WEB=false ve her şey eskisi gibi çalışır */
 const WEB=!!window.AIDAT_CONFIG;let ME=null;
 /* Her yayında sürüm artırılır; açık sayfalar bu satırı sunucudakiyle karşılaştırıp yenileme bildirimi gösterir */
-const SURUM='1.5';
+const SURUM='1.6';
 document.getElementById('sideVer').textContent='Sürüm '+SURUM;
-const SURUM_NOT=['Sürüm numarası menünün altında ve giriş ekranında yazıyor','Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
+const SURUM_NOT=['Onay Bekleyenler ekranı: geciken aidat hatırlatmaları, kesinleşmeyen aylar ve bütçeyi aşan giderler onayınıza sunuluyor','Sürüm numarası menünün altında ve giriş ekranında yazıyor','Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
 const BREG_KEY='aidat-aktif-bina';
 const BINALAR=[
   {id:'b1',ad:'1. Bina',kisa:'Aidat',alt:'',slug:'bina-1',key:'aidat-b1',klasor:null,db:'aidat-b1',tip:'ismerkezi',wk:'b1'},
@@ -796,12 +805,14 @@ function doneItems(){
   const gun={};S.payments.forEach(p=>{(gun[p.tarih]=gun[p.tarih]||[]).push(p);});
   Object.entries(gun).forEach(([d,ps])=>add(d,'Tahsil edildi',`${ps.length===1?`<b>${esc(tName(ps[0].tenantId))}</b> aidat ödedi`:`<b>${ps.length} aidat ödemesi</b> alındı`} · ${tl(sum(ps,p=>p.tutar))}`,'#/tahsilat'));
   Object.entries(S.sent||{}).forEach(([k,m])=>{const g={};Object.values(m).forEach(d=>g[d]=(g[d]||0)+1);Object.entries(g).forEach(([d,n])=>add(d,'Gönderildi',`<b>${pLabel(k)}</b> aidat bildirimi · ${n} kiracı`,'#/belgeler'));});
+  Object.entries(S.onay||{}).forEach(([id,o])=>{if(o.t==='gonder'&&id.startsWith('h:'))add(o.tarih,'Hatırlatıldı',`<b>${esc(tName(id.slice(2)))}</b> · geciken aidat hatırlatması`,'#/onay');});
   if(S.banka?.sonAktarim)add(S.banka.sonAktarim,'Yapıldı','<b>Banka ekstresi</b> Kasa’ya aktarıldı','#/kasa');
   if(S.settings.lastBackup)add(isoD(new Date(S.settings.lastBackup)),'Yapıldı','<b>Yedek</b> alındı','#/ayarlar');
   return out.sort((a,b)=>b.d.localeCompare(a.d));
 }
 function todoItems(){
   const out=[];const tk=today().slice(0,7);
+  try{const n=onayListe().length;if(n)out.push({lvl:'warn',t:`<b>${n} iş</b> onayınızı bekliyor.`,a:`<a class="btn sm primary" href="#/onay">Onay ekranını aç</a>`});}catch(_){}
   {const mo=+tk.slice(5,7);if(!GIZLI.includes('personel')&&(mo===12||mo===1)&&personel().some(p=>p.aktif!==false)){const zy=zamYil();if(!(S.zamlar||{})[zy])out.push({lvl:'info',t:`<b>Ocak ${zy} zammı</b> henüz girilmedi. Zam Ocak çalışmasından geçerli; Ocak maaşı Şubat başında ödenir.`,a:`<a class="btn sm" href="#/personel">Zammı gir</a>`});}}
   Object.keys(S.periods).sort().forEach(k=>{if(S.periods[k].status==='taslak')out.push({lvl:'warn',t:`<b>${pLabel(k)}</b> tahakkuku taslak. Kontrol edip kesinleştirin.`,a:`<a class="btn sm primary" href="#/donem/${k}">Tahakkuka git</a>`});});
   const kesin=[...new Set(S.charges.filter(c=>c.kaynak==='tahakkuk').map(c=>c.donem))].sort().pop();
@@ -844,12 +855,13 @@ const ICON={
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
 };
 const ic=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>';
-const NAV=[['','Genel Bakış','home'],['donem','Aylık Tahakkuk','calc'],['tahsilat','Tahsilatlar','cash'],['kasa','Kasa (Banka)','bank'],['cari','Cari Hesaplar','users'],['yillik','Yıllık Tablo','table'],['belgeler','Belgeler & Bildirimler','doc'],['rapor','Aylık Gider Raporu','pie'],['butce','Yıllık Bütçe','target'],['fisler','Fişler & Faturalar','receipt'],['personel','Personel & Bordro','badge'],
+const NAV=[['','Genel Bakış','home'],['onay','Onay Bekleyenler','check'],['donem','Aylık Tahakkuk','calc'],['tahsilat','Tahsilatlar','cash'],['kasa','Kasa (Banka)','bank'],['cari','Cari Hesaplar','users'],['yillik','Yıllık Tablo','table'],['belgeler','Belgeler & Bildirimler','doc'],['rapor','Aylık Gider Raporu','pie'],['butce','Yıllık Bütçe','target'],['fisler','Fişler & Faturalar','receipt'],['personel','Personel & Bordro','badge'],
   null,['bolumler','Bağımsız Bölümler','build'],['giderler','Gider Kalemleri','list'],['ayarlar','Ayarlar & Yedekleme','gear']];
 function renderNav(page){
   let bCnt=0,bLate=false;try{const ds=bordroDues().filter(d=>d.days<=BUYARI);bCnt=ds.length;bLate=ds.some(d=>d.days<0);}catch(_){}
   let kCnt=0;try{kCnt=odemeDurum()?.list.length||0;}catch(_){}
-  $('#nav').innerHTML=NAV.filter(n=>!n||!GIZLI.includes(n[0])).map(n=>n?`<a href="#/${n[0]}" class="${page===n[0]?'on':''}">${ic(n[2])}${n[1]}${n[0]==='personel'&&bCnt?`<span class="nbadge${bLate?' bad':''}" title="Yaklaşan / geciken bordro ödemesi">${bCnt}</span>`:''}${n[0]==='kasa'&&kCnt?`<span class="nbadge bad" title="Son ödeme günü geçmiş, aidatını ödemeyen kiracı">${kCnt}</span>`:''}</a>`:'<div class="nav-h">Tanımlar</div>').join('');
+  let oCnt=0;try{oCnt=onayListe().length;}catch(_){}
+  $('#nav').innerHTML=NAV.filter(n=>!n||!GIZLI.includes(n[0])).map(n=>n?`<a href="#/${n[0]}" class="${page===n[0]?'on':''}">${ic(n[2])}${n[1]}${n[0]==='onay'&&oCnt?`<span class="nbadge" title="Onayınızı bekleyen iş">${oCnt}</span>`:''}${n[0]==='personel'&&bCnt?`<span class="nbadge${bLate?' bad':''}" title="Yaklaşan / geciken bordro ödemesi">${bCnt}</span>`:''}${n[0]==='kasa'&&kCnt?`<span class="nbadge bad" title="Son ödeme günü geçmiş, aidatını ödemeyen kiracı">${kCnt}</span>`:''}</a>`:'<div class="nav-h">Tanımlar</div>').join('');
 }
 /* Telefonda alttaki hızlı menü */
 function renderTabbar(page){const izler=WEB&&!canEdit();const T=[['','Genel','home'],['donem','Tahakkuk','calc'],['tahsilat','Tahsilat','cash'],['cari','Cariler','users']];document.body.classList.toggle('pg-ana',!page||!PAGES[page]||GIZLI.includes(page));
@@ -860,6 +872,7 @@ function mobilAna(B){const ck=S.charges.map(c=>c.donem).sort().pop();let t=0,pd=
   const o=t?Math.min(100,pd/t*100):0,bor=B.filter(b=>b.L.bakiye>0.5).sort((a,b)=>b.L.bakiye-a.L.bakiye);
   return `<div class="m-hero"><div class="mh-g">${ck?`<div class="l">${pLabel(ck)} aidatından toplanan</div><div class="v">${tl(pd)}</div><div class="track"><div class="fill" style="width:${o.toFixed(1)}%"></div></div><div class="alt"><span>%${Math.floor(o)} toplandı · ${tam}/${n} kişi</span><span>Kalan ${tl(Math.max(0,t-pd))}</span></div>`:`<div class="l">Henüz kesinleşmiş tahakkuk yok</div><div class="v">${tl(0)}</div>`}</div>
     <div class="mh-q"><a href="#/tahsilat"><i>${ic('cash')}</i>Tahsilatlar</a>${WEB&&!canEdit()?`<a href="#/fisler"><i>${ic('receipt')}</i>Fişler</a>`:`<a data-act="addFis" data-key="${latestKey()}" role="button" tabindex="0"><i>${ic('camera')}</i>Fiş ekle</a>`}<a href="#/belgeler"><i>${ic('doc')}</i>Bildirim</a><a href="#/rapor"><i>${ic('pie')}</i>Rapor</a></div>
+    ${(()=>{let n=0;try{n=onayListe().length;}catch(_){}return n?`<a class="on-s" href="#/onay"><b>${n} iş onayınızı bekliyor</b><span>Bak →</span></a>`:'';})()}
     <div class="card mh-l"><div class="card-h"><h3>Borçlular</h3>${bor.length?`<a href="#/cari" class="small">${bor.length} kişi · Tümü</a>`:''}</div>${bor.slice(0,5).map(b=>`<a class="k" href="#/cari/${b.t.id}"><span class="av">${esc(initials(b.t.ad).slice(0,2))}</span><span class="ad">${esc(b.t.ad)}<div class="small muted">${(d=>d&&d.days>0?d.days+' gün gecikme':'Vadesi gelmedi')(overdue(b.L))}</div></span><span class="tu">${tl(b.L.bakiye)}</span></a>`).join('')||'<div class="empty">Borçlu kiracı yok, herkes ödedi.</div>'}</div></div>`;}
 function renderFoot(){
   const el=$('#sideFoot');if(!el||!S)return;
@@ -2934,6 +2947,65 @@ async function webDosyaIndir(){save(true);toast('Aktarım dosyası hazırlanıyo
 /* ===================== Web sürümü: giriş, yetki, eşitleme =====================
    Yalnızca config.js bulunan web kopyasında çalışır. Veri Supabase'de durur; asıl yetki kontrolü veritabanındadır.
    Veriler cihazda saklanmaz; yalnızca henüz gönderilemeyen değişiklik geçici olarak tutulur. */
+/* ===================== Onay Bekleyenler =====================
+   Program işi bulur ve hazırlar; hiçbir şey kendiliğinden gönderilmez ya da kesinleşmez.
+   S.onay[id] = {t:'gonder'|'atla'|'gordum', tarih, bitis} — bitis gününe kadar yeniden gösterilmez; bitis boşsa bir daha gösterilmez.
+   id: h:<kiracı> hatırlatma, d:<dönem> taslak ay, b:<dönem>:<bütçe satırı> bütçe aşımı */
+const ONAY_GUN=7;
+const onayGizli=id=>{const o=(S.onay||{})[id];return !!o&&(!o.bitis||o.bitis>today());};
+function onayYaz(id,t,gun){S.onay=S.onay||{};let bitis='';if(gun){const d=new Date(today()+'T12:00:00');d.setDate(d.getDate()+gun);bitis=isoD(d);}S.onay[id]={t,tarih:today(),bitis};save();}
+/* Yalnızca son ödeme günü geçmiş aylar */
+function gecikenler(L){const td=today();return L.ch.filter(c=>dueDate(c.donem)<td).map(c=>({k:c.donem,t:r2(c.tutar-(L.paid[c.id]||0))})).filter(x=>x.t>0.5);}
+function hatirlatMetin(tid){const g=gecikenler(ledger(tid)),s=S.settings;if(!g.length)return '';
+  return `Sayın ${tName(tid)},\n\n${s.binaAdi} aidat ödemeniz için hatırlatmadır. Kayıtlarımıza göre son ödeme tarihi geçen aidat borcunuz:\n\n${g.map(x=>`• ${pLabel(x.k)}: ${tl(x.t)}`).join('\n')}\n\nToplam: *${tl(sum(g,x=>x.t))}*\n${s.iban?`\nHesap adı: ${s.hesapAdi}\nIBAN: ${s.iban}\n`:''}\nÖdemenizi yaptıysanız lütfen bu mesajı dikkate almayınız.\n\n${s.yonetim||s.binaAdi}`;}
+/* Kesinleşmiş son ayın giderleri ile yıllık bütçedeki aylık tutarlar */
+function butceAsim(){const k=Object.keys(S.periods).filter(x=>S.periods[x].status==='kesin'&&S.butce?.[+x.slice(0,4)]).sort().pop();if(!k)return [];
+  const p=S.periods[k],m=periodModel(k),c=butceCalc(+k.slice(0,4)),ay=+k.slice(5);const ad=it=>String(it.grup||it.ad).replace(/ (Gideri|Bedeli)$/,'');
+  return c.rows.map(r=>{const ids=r.id==='b_guv'?['i_guv']:r.id==='b_tem'?CLEAN_IDS:m.items.filter(it=>it.id!=='i_guv'&&!CLEAN_IDS.includes(it.id)&&ad(it)===r.ad).map(it=>it.id);
+    return {k,id:r.id,ad:r.ad,plan:r.kat==='p'&&ay>6?r.son:r.ilk,ger:r2(sum(ids,i=>+p.amounts[i]||0))};}).filter(x=>x.plan>0&&x.ger-x.plan>=500&&x.ger>x.plan*1.1);}
+function onayListe(){const out=[],tk=today().slice(0,7);
+  let bek=[];try{bek=bBekleyen();}catch(_){}
+  balances().forEach(({t,L})=>{const g=gecikenler(L);if(!g.length||L.bakiye<=0.5||onayGizli('h:'+t.id))return;
+    out.push({id:'h:'+t.id,tur:'h',t,g,top:r2(sum(g,x=>x.t)),gun:overdue(L)?.days||0,banka:bek.filter(h=>h.tenantId===t.id)});});
+  out.sort((a,b)=>b.gun-a.gun||b.top-a.top);
+  Object.keys(S.periods).sort().forEach(k=>{if(S.periods[k].status==='taslak'&&k<=tk&&!onayGizli('d:'+k))out.push({id:'d:'+k,tur:'d',k});});
+  butceAsim().forEach(x=>{const id='b:'+x.k+':'+x.id;if(!onayGizli(id))out.push({...x,id,tur:'b'});});
+  return out;}
+function onayKart(x){const D=`data-id="${esc(x.id)}"`;
+  if(x.tur==='h'){const ph=phoneIntl(x.t.tel);
+    return `<div class="card on-k bad"><div class="ust"><div><b>${esc(x.t.ad)}</b><div class="small muted">${x.gun} gün gecikme · ${x.g.map(a=>pLabel(a.k)).join(', ')}</div></div><div class="tut">${tl(x.top)}</div></div>
+      ${x.banka.length?`<div class="alert warn uy"><div><b>Önce Kasa'ya bakın.</b> Bu kiracıdan bankaya ${tl(sum(x.banka,h=>h.tutar))} gelmiş görünüyor, tahsilat olarak kayıtlı değil. <a href="#/kasa/${x.banka[x.banka.length-1].tarih.slice(0,7)}">Kasaya git</a></div></div>`:''}
+      <details><summary>Gönderilecek mesajı gör</summary><pre>${esc(hatirlatMetin(x.t.id))}</pre></details>
+      <div class="bt">${ph?`<button class="btn primary" data-act="onayWA" ${D}>Onayla, WhatsApp'ta aç</button>`:`<button class="btn primary" data-act="onayKopya" ${D}>${ic('copy')}Onayla, mesajı kopyala</button><button class="btn" data-act="editTenant" data-id="${esc(x.t.id)}">Telefon ekle</button>`}<button class="btn" data-act="onayDuzenle" ${D}>Düzenle</button><button class="btn ghost" data-act="onayAtla" ${D}>${ONAY_GUN} gün atla</button></div></div>`;}
+  if(x.tur==='d'){const d=reportData(x.k),uy=d.m.warnings.length,bos=d.items.filter(i=>!i.v&&i.pv>0);
+    return `<div class="card on-k"><div class="ust"><div><b>${pLabel(x.k)} tahakkuku</b><div class="small muted">Taslak, cari hesaplara işlenmedi</div></div><div class="tut">${tl(d.bill)}</div></div>
+      <div class="mt">Toplam gider ${tl(d.exp||0)}${d.pexp?`, önceki ay ${tl(d.pexp)}`:''}.</div>
+      ${bos.length?`<div class="alert warn uy"><div><b>Eksik olabilir:</b> ${bos.map(i=>esc(i.it.ad)).join(', ')}. Önceki ay gider vardı, bu ay boş.</div></div>`:''}
+      ${uy?`<div class="alert warn uy"><div><b>Dağıtımda uyarı var.</b> Kesinleştirmeden önce tahakkuk sayfasında giderilmesi gerekiyor.</div></div>`:''}
+      <div class="bt">${d.exp>0&&!uy?`<button class="btn primary" data-act="finalize" data-key="${x.k}">Onayla ve kesinleştir</button>`:''}<a class="btn" href="#/donem/${x.k}">${d.exp>0?'İncele, düzenle':'Giderleri gir'}</a><button class="btn ghost" data-act="onayAtla" ${D}>${ONAY_GUN} gün atla</button></div></div>`;}
+  return `<div class="card on-k"><div class="ust"><div><b>${esc(x.ad)}</b><div class="small muted">${pLabel(x.k)} · bütçenin üzerinde</div></div><div class="tut">+${tl(x.ger-x.plan)}</div></div>
+    <div class="mt">Bütçede aylık ${tl(x.plan)}, gerçekleşen ${tl(x.ger)} (%${Math.round((x.ger/x.plan-1)*100)} fazla).</div>
+    <div class="bt"><button class="btn primary" data-act="onayGordum" ${D}>Tamam, gördüm</button><a class="btn" href="#/donem/${x.k}">Gideri incele</a><a class="btn" href="#/butce/${x.k.slice(0,4)}">Bütçeye git</a></div></div>`;}
+PAGES['onay']=()=>{const L=onayListe();
+  setTop('Onay Bekleyenler','Program hazırlar, siz karar verirsiniz. Onaylamadığınız hiçbir şey yapılmaz.');
+  const B=[['h','Geciken aidatlar'],['d','Kesinleşmeyi bekleyen aylar'],['b','Bütçeyi aşan giderler']];
+  const son=(S.banka?.hareketler||[]).map(h=>h.tarih).sort().pop();
+  const ad=id=>id.startsWith('h:')?tName(id.slice(2))+' hatırlatması':id.startsWith('d:')?pLabel(id.slice(2))+' tahakkuku':pLabel(id.split(':')[1])+' bütçe uyarısı';
+  const G=Object.entries(S.onay||{}).filter(([id,o])=>onayGizli(id)&&(o.bitis||o.tarih.slice(0,7)===today().slice(0,7))&&(!id.startsWith('h:')||S.tenants.some(t=>t.id===id.slice(2)))).sort((a,b)=>b[1].tarih.localeCompare(a[1].tarih));
+  const ne={gonder:'Hatırlatma onaylandı',atla:'Atlandı',gordum:'Görüldü'};
+  $('#content').innerHTML=`<div class="on-l">${L.length?B.map(([t,b])=>{const X=L.filter(x=>x.tur===t);return X.length?`<h3 class="on-h">${b} (${X.length})</h3>${t==='h'&&son?`<div class="small muted">Banka hareketleri ${dfmt(son)} tarihine kadar aktarıldı. Sonraki ödemeler burada borç görünebilir.</div>`:''}${X.map(onayKart).join('')}`:'';}).join(''):`<div class="alert ok">${ic('check')}<div>Onayınızı bekleyen iş yok.</div></div>`}
+    ${G.length?`<div class="card" style="margin-top:12px"><div class="card-h"><h3>Bekletilenler</h3></div><div class="todo">${G.map(([id,o])=>`<div class="todo-i"><div class="grow"><b>${esc(ad(id))}</b><div class="small muted">${ne[o.t]||''} · ${dfmt(o.tarih)}${o.bitis?` · çözülmezse ${dfmt(o.bitis)} günü yeniden çıkar`:''}</div></div><button class="btn sm" data-act="onayGeri" data-id="${esc(id)}">Geri getir</button></div>`).join('')}</div></div>`:''}</div>`;};
+function onayWaAc(tid,m){const ph=phoneIntl(tenant(tid).tel);if(!ph||!m)return;window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(m),'_blank');onayYaz('h:'+tid,'gonder',ONAY_GUN);closeModal();route();toast('WhatsApp açıldı, göndermek için gönder tuşuna basın');}
+async function onayKopyala(tid,m){if(!m)return;try{await navigator.clipboard.writeText(m);}catch(_){toast('Kopyalanamadı. Düzenle ekranındaki metni elle seçip kopyalayın');return;}onayYaz('h:'+tid,'gonder',ONAY_GUN);closeModal();route();toast('Mesaj kopyalandı, kiracıya yapıştırıp gönderin');}
+Object.assign(ACT,{
+  onayWA:el=>{const t=el.dataset.id.slice(2);onayWaAc(t,hatirlatMetin(t));},
+  onayKopya:el=>{const t=el.dataset.id.slice(2);return onayKopyala(t,hatirlatMetin(t));},
+  onayDuzenle:el=>{const t=el.dataset.id.slice(2),ph=phoneIntl(tenant(t).tel);
+    openModal(tName(t)+' · hatırlatma mesajı',`<textarea id="onM" aria-label="Mesaj" style="width:100%;height:340px;font-size:15px;line-height:1.5">${esc(hatirlatMetin(t))}</textarea>`,`<button class="btn" data-act="closeModal">Vazgeç</button><button class="btn${ph?'':' primary'}" id="onK">Kopyala</button>${ph?`<button class="btn primary" id="onW">WhatsApp'ta aç</button>`:''}`,{noFocus:true});
+    $('#onK').onclick=()=>onayKopyala(t,$('#onM').value.trim());if(ph)$('#onW').onclick=()=>onayWaAc(t,$('#onM').value.trim());},
+  onayAtla:el=>{onayYaz(el.dataset.id,'atla',ONAY_GUN);route();toast(ONAY_GUN+' gün sonra yeniden gösterilecek');},
+  onayGordum:el=>{onayYaz(el.dataset.id,'gordum');route();},
+  onayGeri:el=>{delete S.onay[el.dataset.id];save();route();}});
 const IZLE=new Set('go closeModal toggleMenu viewFis docView pvTab arsivView arsivPrint arsivReceipt copyMsg csvPeriod csvYillik kasaCSV kasaF obAc pdfBill pdfBills pdfReceipt printBill printBills printReceipt printStatement raporPdf raporPrint butcePdf butcePrint webCik webSifre webSifreKaydet webSurum webSurumBak webSurumNot webSurumKapat'.split(' '));
 const IZLE_CHG=new Set('arsivAll arsivYear cariAll dashYear docKey docT donemYear fisF kasaAy payFilter raporAy'.split(' '));
 const YONET=new Set('resetSeed importJSON webAktarSec webKisiEkle webKisiAd webKisi webKisiSifre webRol webSifreYeni webKopya webKayitlar webGecmis webGeriAl'.split(' '));
