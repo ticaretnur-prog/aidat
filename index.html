@@ -222,6 +222,16 @@ body.locked #lock{display:flex;position:fixed;inset:0;align-items:center;justify
 .clip{font-size:11.5px;background:var(--info-soft);color:var(--info);border-radius:10px;padding:1px 7px;margin-left:6px;font-weight:600}
 .clip.nofis{background:transparent;border:1px dashed #d9a35a;color:#a8650f;cursor:pointer}
 @media (max-width:860px){.fis-view{grid-template-columns:1fr}.fis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}.fis-img{height:120px}}
+/* Güvenlik vardiyası */
+.v0,.v1,.v2,.v3{display:inline-block;border-radius:7px;padding:3px 9px;font-weight:600}.v0{background:#d8e8f8;color:#123f6b}.v1{background:#e6dff6;color:#43297a}.v2{background:#fde6c4;color:#6f4305}.v3{background:#e3e8e5;color:#33403a}.vx{display:inline-block;border-radius:7px;padding:3px 9px;font-weight:700;background:#b42318;color:#fff}
+.vg{display:grid;grid-template-columns:150px 1fr 1fr 1.3fr;gap:10px;align-items:center;width:100%;padding:8px 16px;border:0;border-bottom:1px solid var(--line2);background:none;font:inherit;font-size:13.5px;color:var(--ink);text-align:left}.vg[data-act]{cursor:pointer}.vg[data-act]:hover{background:var(--line2)}.vg.hs{background:var(--brand-soft)}.vg.bugun{box-shadow:inset 4px 0 0 var(--brand)}.vg.bas{font-size:12px;font-weight:600;color:var(--muted)}
+.v-uy{margin:0;padding-left:18px;line-height:1.7;font-size:13.5px}.v-ay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.vg{grid-template-columns:82px 1fr 1fr;gap:6px 8px;padding:9px 14px}.vg>.vn{grid-column:1/-1;font-size:12.5px}.vg>.vn:empty{display:none}.v-ay{grid-template-columns:minmax(0,1fr)}}
+.vdoc .doc-in{padding:12px 18px 10px}.vdoc .vy{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:8px}.vdoc.yatay table{table-layout:fixed}.vdoc.yatay .vy td,.vdoc.yatay .vy th{white-space:nowrap;overflow:hidden;padding:.3px 3px;font-size:9.4px;line-height:1.25}.vdoc.yatay .doc-in{padding:8px 18px 7px}.vdoc.yatay .vy span{padding:0 4px;line-height:1.2}.vdoc.yatay .vimza{margin-top:7px}.vdoc.yatay .vimza div{height:44px}.vdoc.yatay .vk{margin-top:7px;font-size:10px}#pdfAtolye .vdoc.yatay{width:1032px}.vdoc .vy h4{margin:0;background:#12382b;color:#fff;font-size:11px;padding:4px 7px;letter-spacing:.6px}
+.vdoc table{width:100%;border-collapse:collapse}.vdoc table td,.vdoc table th{border:1px solid #dbe3df;padding:1.6px 5px;font-size:9.6px;line-height:1.3;text-align:left}.vdoc table th{background:#eef4f1}.vdoc tr.hs td{background:#eef5f1}.vdoc .v0,.vdoc .v1,.vdoc .v2,.vdoc .v3,.vdoc .vx{padding:0 5px;border-radius:3px;font-size:9.4px}
+.vdoc.ay table td,.vdoc.ay table th{font-size:11.5px;padding:3px 8px}.vdoc.ay .v0,.vdoc.ay .v1,.vdoc.ay .v2,.vdoc.ay .v3,.vdoc.ay .vx{font-size:11.5px;padding:0 9px}
+.vdoc .vk{margin-top:9px;font-size:11px;line-height:1.55}.vdoc .vimza{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin-top:10px}.vdoc .vimza div{border:1px dashed #b9c6bf;border-radius:4px;padding:6px 9px;height:58px;font-size:11px}
+.vdoc.onayf{font-size:13px}.vdoc.onayf .doc-in{padding:18px 30px}.vdoc.onayf table td{font-size:12.5px;padding:7px 9px}.vdoc.onayf ol{padding-left:20px;line-height:1.6;margin:14px 0}.vdoc.onayf li{margin-bottom:9px}.vdoc.onayf .vimza div{height:96px;font-size:12px}
 /* Onay Bekleyenler */
 .on-l{display:grid;gap:12px;max-width:860px}.on-l h3.on-h{margin:14px 0 0;font-size:15px}
 .on-k{padding:16px 18px;border-left:4px solid #e39a35}.on-k.bad{border-left-color:var(--bad)}
@@ -577,6 +587,8 @@ a.step:hover{border-color:var(--brand)}
 .doc .big{font-size:20px;font-weight:700;color:#13392b}
 @media print{
   @page{size:A4;margin:12mm}
+  @page yatay{size:A4 landscape;margin:12mm}
+  .vdoc.yatay{page:yatay}.doc.vdoc{margin:0}
   body{background:#fff}
   .app,.modal-bg,.toast,#tabbar{display:none!important}
   #print-area{display:block}
@@ -620,7 +632,7 @@ const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağust
 /* Web kopyasında config.js bulunur; bilgisayardaki dosyada WEB=false ve her şey eskisi gibi çalışır */
 const WEB=!!window.AIDAT_CONFIG;let ME=null;
 /* Her yayında sürüm artırılır; açık sayfalar bu satırı sunucudakiyle karşılaştırıp yenileme bildirimi gösterir */
-const SURUM='1.8';
+const SURUM='1.9';
 /* Görünüm: telefon ayarına göre açık / koyu; seçim yalnızca bu cihazda saklanır */
 const gorMQ=matchMedia('(prefers-color-scheme: dark)');
 function gorunum(v){let a='oto';try{if(v)localStorage.setItem('aidat-gorunum',v);a=v||localStorage.getItem('aidat-gorunum')||'oto';}catch(_){a=v||'oto';}
@@ -628,14 +640,14 @@ function gorunum(v){let a='oto';try{if(v)localStorage.setItem('aidat-gorunum',v)
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=g?'#0d1613':'#f1f8f4';}
 document.getElementById('gorSec').onchange=e=>gorunum(e.target.value);gorMQ.addEventListener('change',()=>gorunum());gorunum();
 document.getElementById('sideVer').textContent='Sürüm '+SURUM;
-const SURUM_NOT=['Telefonda tek satırlık tahsilat ve kiracı listeleri, kısa ana ekran, kolay tahsilat girişi, ay şeridi ve koyu görünüm','Telefon ve tablette yeni tema: açık zemin, yeşil aidat kartı, son ödemeler ve 6 aylık grafik','Onay Bekleyenler ekranı: geciken aidat hatırlatmaları, kesinleşmeyen aylar ve bütçeyi aşan giderler onayınıza sunuluyor','Sürüm numarası menünün altında ve giriş ekranında yazıyor','Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
+const SURUM_NOT=['Güvenlik Vardiyası sayfası: yıllık çizelge, yazdırma, onay formları, fazla mesai hesabı ve 3. kişi seçeneği','Telefonda tek satırlık tahsilat ve kiracı listeleri, kısa ana ekran, kolay tahsilat girişi, ay şeridi ve koyu görünüm','Telefon ve tablette yeni tema: açık zemin, yeşil aidat kartı, son ödemeler ve 6 aylık grafik','Onay Bekleyenler ekranı: geciken aidat hatırlatmaları, kesinleşmeyen aylar ve bütçeyi aşan giderler onayınıza sunuluyor','Sürüm numarası menünün altında ve giriş ekranında yazıyor','Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
 const BREG_KEY='aidat-aktif-bina';
 const BINALAR=[
   {id:'b1',ad:'1. Bina',kisa:'Aidat',alt:'',slug:'bina-1',key:'aidat-b1',klasor:null,db:'aidat-b1',tip:'ismerkezi',wk:'b1'},
   {id:'b2',ad:'2. Bina',kisa:'Aidat',alt:'',slug:'bina-2',key:'aidat-b2',klasor:'b2',db:'aidat-b2',tip:'apartman',wk:'b2'}];
 const BINA=(()=>{let a='b1';try{a=localStorage.getItem(BREG_KEY)||a;}catch(_){}return BINALAR.find(b=>b.id===a)||BINALAR[0];})();
 /* Apartmanda olmayan bölümler (personel yok, banka hesabı yok) */
-const GIZLI=BINA.tip==='apartman'?['personel','kasa']:[];
+const GIZLI=BINA.tip==='apartman'?['personel','kasa','vardiya']:[];
 async function binaDegistir(id){if(id===BINA.id)return;
   if(WEB){await webGonder();if(DEG){toast('Son değişiklik henüz kaydedilemedi. İnternetinizi kontrol edip tekrar deneyin.');$('#binaSec').value=BINA.id;return;}YENILE=true;}try{localStorage.setItem(BREG_KEY,id);}catch(_){}
   try{history.replaceState(null,'',location.href.split('#')[0]);}catch(_){}location.reload();}
@@ -914,6 +926,7 @@ function todoItems(){
 
 /* ===================== Arayüz altyapısı ===================== */
 const ICON={
+  saat:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
   tel:'<path d="M5 3h4l2 5-2.5 1.8a11 11 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z"/>',
   msg:'<path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.4-4.5a8.4 8.4 0 1 1 15.6-4.3z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
   bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>',
@@ -940,7 +953,7 @@ const ICON={
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
 };
 const ic=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>';
-const NAV=[['','Genel Bakış','home'],['onay','Onay Bekleyenler','check'],['donem','Aylık Tahakkuk','calc'],['tahsilat','Tahsilatlar','cash'],['kasa','Kasa (Banka)','bank'],['cari','Cari Hesaplar','users'],['yillik','Yıllık Tablo','table'],['belgeler','Belgeler & Bildirimler','doc'],['rapor','Aylık Gider Raporu','pie'],['butce','Yıllık Bütçe','target'],['fisler','Fişler & Faturalar','receipt'],['personel','Personel & Bordro','badge'],
+const NAV=[['','Genel Bakış','home'],['onay','Onay Bekleyenler','check'],['donem','Aylık Tahakkuk','calc'],['tahsilat','Tahsilatlar','cash'],['kasa','Kasa (Banka)','bank'],['cari','Cari Hesaplar','users'],['yillik','Yıllık Tablo','table'],['belgeler','Belgeler & Bildirimler','doc'],['rapor','Aylık Gider Raporu','pie'],['butce','Yıllık Bütçe','target'],['fisler','Fişler & Faturalar','receipt'],['personel','Personel & Bordro','badge'],['vardiya','Güvenlik Vardiyası','saat'],
   null,['bolumler','Bağımsız Bölümler','build'],['giderler','Gider Kalemleri','list'],['ayarlar','Ayarlar & Yedekleme','gear']];
 function renderNav(page){
   let bCnt=0,bLate=false;try{const ds=bordroDues().filter(d=>d.days<=BUYARI);bCnt=ds.length;bLate=ds.some(d=>d.days<0);}catch(_){}
@@ -1072,12 +1085,12 @@ function bolmeYeri(cv,bas,boy){const son=bas+boy;if(son>=cv.height)return cv.hei
 async function pdfUret(html,ilerle,devam){await pdfAraclari();
   const at=document.createElement('div');at.id='pdfAtolye';at.innerHTML=html;document.body.appendChild(at);
   try{await Promise.all([...at.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
-    const D=[...at.querySelectorAll('.doc')],pdf=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),res=[];
+    const D=[...at.querySelectorAll('.doc')],yat=d=>d.classList.contains('yatay'),pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:D[0]&&yat(D[0])?'l':'p',compress:true}),res=[];
     for(let i=0;i<D.length;i++){if(!devam())return null;ilerle(i,D.length);
       const cv=await html2canvas(D[i],{scale:2,backgroundColor:'#ffffff',logging:false,windowWidth:1200,windowHeight:1600,ignoreElements:e=>e.classList?.contains('app')||['modalBg','lock','tabbar','print-area','surumBar'].includes(e.id)});
-      const boy=Math.floor(cv.width*273/186);let y=0;
+      const [en,uz]=yat(D[i])?[273,186]:[186,273],boy=Math.floor(cv.width*uz/en);let y=0;
       while(y<cv.height-4){const s=bolmeYeri(cv,y,boy),p=document.createElement('canvas');p.width=cv.width;p.height=s-y;p.getContext('2d').drawImage(cv,0,-y);
-        const u=p.toDataURL('image/jpeg',.9);if(res.length)pdf.addPage();pdf.addImage(u,'JPEG',12,12,186,186*p.height/p.width);res.push(u);p.width=0;y=s;}
+        const u=p.toDataURL('image/jpeg',.9);if(res.length)pdf.addPage('a4',en>uz?'l':'p');pdf.addImage(u,'JPEG',12,12,en,en*p.height/p.width);res.push(u);p.width=0;y=s;}
       cv.width=0;await new Promise(r=>setTimeout(r));}
     if(!res.length)throw new Error('bos');
     return {blob:pdf.output('blob'),res};}
@@ -2657,6 +2670,119 @@ function bordroAktar(key){
     if(tzT>0){p.temizlik={...(p.temizlik||S.settings.temizlik||{}),...tz};Object.assign(p.amounts,cleanCalc(p.temizlik));}
     save();toast(pLabel(key)+' tahakkukuna aktarıldı');location.hash='#/donem/'+key;},'Aktar',false);
 }
+/* ===================== Güvenlik vardiyası =====================
+   S.vardiya={ad:[3],pid:[3],mod,bas,mola,deg:{gün:{d,n,not}}}. Kişi 0 hafta sonu gündüz, kişi 1 hafta sonu gece tutar (kişi 1 hafta sonu gündüz gelemez); kişi 2 isteğe bağlı 3. kişi.
+   mod: 0 iki kişi · 1 üçüncü kişi haftada 1 gece · 2 üçüncü kişi haftada 3 gece. deg: elle değişiklik; değer 0-2 kişi, 3 dışarıdan yedek, -1 nöbet yok. */
+const VBAS='2026-10-01',VMOD=['Yok, 2 kişi çalışıyor','Var, haftada 1 gece (perşembe)','Var, haftada 3 gece'];
+const vNo=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5,vTar=n=>new Date(n*864e5).toISOString().slice(0,10),vHg=n=>(n+3)%7;
+const vAyar=()=>{const g=personel().filter(p=>p.gorev==='guvenlik'&&p.aktif!==false);return {ad:[0,1,2].map(i=>g[i]?.ad||(i+1)+'. görevli'),pid:[0,1,2].map(i=>g[i]?.id||''),mod:0,bas:'',mola:2,deg:{},...(S.vardiya||{})};};
+const vYaz=o=>{S.vardiya={...vAyar(),...o};save();};
+const vAd=(V,i)=>i===3?'Dışarıdan yedek':(V.pid[i]&&personel().find(p=>p.id===V.pid[i])?.ad)||V.ad[i];
+/* Güne ve vardiyaya göre başlangıç-bitiş saati */
+const vSaat=(n,t)=>{const h=vHg(n)>4;return t==='d'?[7,h?19:18]:[h?19:18,31];};
+const vSaatYaz=(n,t)=>{const [a,b]=vSaat(n,t),f=x=>String(x%24).padStart(2,'0')+':00';return f(a)+' - '+f(b);};
+function vKalip(n,mod){const g=vHg(n);if(g>4)return {d:0,n:1};
+  if(mod===2)return {d:-1,n:[2,1,2,0,2][g]};if(mod===1&&g===3)return {d:-1,n:2};
+  if(g===3)return {d:-1,n:Math.abs((n-vNo('2026-12-31'))/7)%2?1:0};return {d:-1,n:[0,1,0,0,1][g]};}
+/* Yılın haftalarını tam kapsayan günler; sade=true ise izin ve elle değişiklikler katılmaz */
+function vPlan(y,mod,sade){const V=vAyar();let a=vNo(y+'-01-01');a-=vHg(a);let b=vNo(y+'-12-31');b+=6-vHg(b);a=Math.max(a,vNo(VBAS));const out=[];
+  const izinde=(i,t)=>{const p=V.pid[i];return !!p&&izinler().some(z=>z.pid===p&&z.bas<=t&&t<(z.donus||nextDay(z.bit)));};
+  for(let n=a;n<=b;n++){const t=vTar(n),m=mod!=null?mod:(V.mod&&(!V.bas||t>=V.bas)?+V.mod:0);const k=vKalip(n,m),g={n,t,d:k.d,g:k.n,uy:[],not:'',el:false};
+    if(!sade){const E=V.deg[t]||{};g.not=E.not||'';g.el=!!V.deg[t];if(E.d!=null)g.d=E.d;if(E.n!=null)g.g=E.n;
+      for(const [f,e,ad] of [['d','d','gündüz'],['g','n','gece']]){const i=g[f];if(i<0||i>2||!izinde(i,t))continue;const on=out[out.length-1];
+        if(E[e]==null&&m&&i!==2&&!izinde(2,t)&&g.d!==2&&g.g!==2&&!(f==='d'&&on?.g===2)){g[f]=2;g.uy.push(`${vAd(V,i)} izinde, ${ad} nöbetini ${vAd(V,2)} tutuyor`);}
+        else{g[f]=-2;g.bos=1;g.uy.push(`${vAd(V,i)} izinde, ${ad} nöbeti boş`);}}
+      if(g.g===-1){g.g=-2;g.bos=1;g.uy.push('Gece nöbeti boş');}if(vHg(n)>4&&g.d===-1){g.d=-2;g.bos=1;g.uy.push('Gündüz nöbeti boş');}}
+    out.push(g);}
+  return out;}
+function vHesap(y,G,mola){const k=[0,1,2].map(()=>({gece:0,gunduz:0,saat:0,tatil:0,hafta:{},ay:[...Array(12)].map(()=>({n:0,s:0})),son:null,kisa:0,ihlal:[]}));
+  for(const g of G)for(const t of ['d','n']){const i=t==='d'?g.d:g.g;if(!(i>=0&&i<=2))continue;const K=k[i],[a,b]=vSaat(g.n,t),net=Math.max(0,b-a-mola),bs=g.n*24+a;
+    if(K.son!=null){const ara=bs-K.son;if(ara<11)K.ihlal.push([g.t,ara]);else if(ara===11&&g.t.startsWith(y+'-'))K.kisa++;}K.son=g.n*24+b;
+    const h=g.n-vHg(g.n);K.hafta[h]=(K.hafta[h]||0)+net;
+    if(!g.t.startsWith(y+'-'))continue;K[t==='d'?'gunduz':'gece']++;K.saat+=net;if(tatilAdi(g.t))K.tatil++;const A=K.ay[+g.t.slice(5,7)-1];A.n++;A.s+=net;}
+  for(const K of k){const w=Object.entries(K.hafta).filter(([h])=>vTar(+h).startsWith(y+'-'));K.fazla=sum(w,([,s])=>Math.max(0,s-45));K.fHafta=w.filter(([,s])=>s>45).length;K.enUzun=Math.max(0,...w.map(([,s])=>s));}
+  return k;}
+/* Yıllık çıktıda yer kazanmak için, karışmıyorsa yalnız ilk ad */
+const vKisa=V=>{const a=[0,1,2].map(i=>vAd(V,i)),k=a.map(x=>/^\d/.test(x)?x:x.split(/\s+/)[0]);return new Set(k).size===3?{...V,ad:k,pid:['','','']}:{...V,ad:a.map((x,i)=>/^Güvenlik personeli \d/.test(x)?'Güv. '+x.slice(19):x),pid:['','','']};};
+const vCip=(V,i)=>i===-2?'<span class="vx">BOŞ</span>':i<0?'<span class="muted">—</span>':`<span class="v${i}">${esc(vAd(V,i))}</span>`;
+const vS=x=>fmt(x).replace(/,00$/,'');
+function vKontrol(y,G,K,V){const bad=[],inf=[],Y=G.filter(g=>g.t.startsWith(y+'-')),bag=t=>`<a href="#/vardiya/${t.slice(0,7)}">${dfmt(t)}</a>`;
+  const bos=Y.filter(g=>g.bos);bos.slice(0,6).forEach(g=>bad.push(`${bag(g.t)}: ${g.uy.map(esc).join(', ')}`));if(bos.length>6)bad.push(`Boş nöbet olan ${bos.length-6} gün daha var`);
+  const ayni=g=>g.d>=0&&g.d<3&&g.d===g.g;
+  Y.filter(ayni).forEach(g=>bad.push(`${bag(g.t)}: ${esc(vAd(V,g.d))} aynı gün hem gündüz hem gece yazılı`));
+  K.forEach((k,i)=>k.ihlal.filter(([t])=>t.startsWith(y+'-')&&!Y.some(g=>g.t===t&&ayni(g))).slice(0,4).forEach(([t,a])=>bad.push(`${bag(t)}: ${esc(vAd(V,i))} iki nöbet arasında yalnız ${a} saat dinleniyor, en az 11 olmalı`)));
+  Y.filter(g=>vHg(g.n)>4&&g.d===1).slice(0,4).forEach(g=>bad.push(`${bag(g.t)}: ${esc(vAd(V,1))} hafta sonu gündüz yazılmış, gelemiyordu`));
+  if(13-V.mola>11)bad.push(`Hafta içi gece nöbeti molayla ${vS(13-V.mola)} saat; 11 saati geçmemesi için mola en az 2 saat olmalı`);
+  K.forEach((k,i)=>{const n=k.gece+k.gunduz;if(!n)return;if(k.fazla>270)bad.push(`${esc(vAd(V,i))} yılda ${vS(k.fazla)} saat fazla mesai yapıyor, 270 saat sınırını aşıyor`);
+    else if(k.fazla)inf.push(`${esc(vAd(V,i))}: ${k.fHafta} haftada 45 saat aşılıyor, yılda ${vS(k.fazla)} saat fazla mesai`);
+    if(!k.gunduz&&n>20)inf.push(`${esc(vAd(V,i))} yalnız gece çalışıyor. Yönetmelik en çok iki hafta geceden sonra gündüz çalışma istiyor; bunu mali müşavirinize sorun`);if(k.kisa)inf.push(`${esc(vAd(V,i))}: ${k.kisa} kez iki nöbet arası tam 11 saat, saatler kaymamalı`);});
+  const tt=Y.filter(g=>vHg(g.n)<5&&g.d<0&&tatilAdi(g.t)).length;if(tt)inf.push(`Hafta içine gelen ${tt} resmi tatilde 07:00 - 18:00 arası nöbetçi yok; bina kapalıysa o güne dokunup gündüz nöbeti ekleyin`);
+  if(!Object.keys(RESMI_DINI).some(t=>t.startsWith(y+'-')))inf.push(`${y} dini bayram tarihleri programda kayıtlı değil`);
+  return {bad,inf};}
+PAGES['vardiya']=([key])=>{const V=vAyar(),td=today();key=/^\d{4}-\d\d$/.test(key||'')?key:window._vKey||(td.slice(5,7)==='12'?ym(+td.slice(0,4)+1,1):td.slice(0,7));if(key<VBAS.slice(0,7))key=VBAS.slice(0,7);window._vKey=key;const y=+key.slice(0,4);
+  const G=vPlan(y),K=vHesap(y,G,V.mola),C=vKontrol(y,G,K,V),gor=[0,1,2].filter(i=>i<2||K[i].gece+K[i].gunduz>0||+V.mod);
+  setTop('Güvenlik Vardiyası',`${y} yılı çizelgesi. Bir güne dokunup nöbeti değiştirebilirsiniz.`,
+    `${y>2026?`<a class="btn ghost" href="#/vardiya/${y-1}-12">← ${y-1}</a>`:''}<a class="btn ghost" href="#/vardiya/${y+1}-01">${y+1} →</a><button class="btn" data-act="vardiyaYaz" data-t="onay" data-y="${y}">${ic('doc')}Onay formları</button><button class="btn" data-act="vardiyaYaz" data-t="ay" data-y="${y}">${ic('print')}Aylık çıktı</button><button class="btn primary" data-act="vardiyaYaz" data-t="yil" data-y="${y}">${ic('print')}Yıllık çıktı</button>`);
+  const alt=[0,1,2].map(m=>({m,h:vHesap(y,vPlan(y,m,true),V.mola)}));
+  const bagsiz=[0,1].concat(+V.mod?[2]:[]).filter(i=>!V.pid[i]);
+  $('#content').innerHTML=`<div class="alert ${C.bad.length?'bad':'ok'}" style="display:block;margin-bottom:14px"><b>${C.bad.length?'Düzeltilmesi gerekenler':'Boş ya da çakışan nöbet yok'}</b>${C.bad.length?`<ul class="v-uy">${C.bad.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+  <div class="card"><div class="card-h"><h3>Ayarlar</h3></div><div class="card-b"><div class="v-ay">
+    ${['Hafta sonu gündüz tutan','Hafta sonu gece tutan','3. kişi'].map((l,i)=>`<label class="f">${l}<input value="${esc(vAd(V,i))}" data-chg="vardiyaAd" data-i="${i}" list="vPer"></label>`).join('')}
+    <label class="f">Nöbette mola (saat)<input class="num" inputmode="decimal" value="${vS(V.mola)}" data-chg="vardiyaAyar" data-f="mola"></label>
+    <label class="f">3. kişi var mı?<select data-chg="vardiyaAyar" data-f="mod">${VMOD.map((x,i)=>`<option value="${i}" ${i===+V.mod?'selected':''}>${x}</option>`).join('')}</select></label>
+    ${+V.mod?`<label class="f">3. kişinin başlama tarihi<input type="date" value="${V.bas||''}" data-chg="vardiyaAyar" data-f="bas"></label>`:''}</div>
+    ${bagsiz.length?`<div class="small muted" style="margin-top:10px">${bagsiz.map(i=>esc(vAd(V,i))).join(', ')} Personel sayfasındaki bir çalışanla eşleşmiyor; izinleri çizelgeye yansımaz.</div>`:''}
+    <datalist id="vPer">${personel().filter(p=>p.gorev==='guvenlik').map(p=>`<option value="${esc(p.ad)}">`).join('')}</datalist></div></div>
+  <div class="card" style="margin-top:16px"><div class="card-h"><h3>${pLabel(key)}</h3></div><div class="card-b" style="padding-bottom:6px"><div class="months serit">${MONTHS.map((m,i)=>{const k=ym(y,i+1);if(k<VBAS.slice(0,7))return '';const b=G.some(g=>g.bos&&g.t.startsWith(k));return `<a class="mp ${k===key?'on':''}" href="#/vardiya/${k}"><b>${m}</b><span${b?' style="color:var(--bad)"':''}>${b?'Boş nöbet':'Tamam'}</span></a>`;}).join('')}</div></div>
+    <div class="vg bas"><span>Tarih</span><span>Gündüz</span><span>Gece</span><span class="vn"></span></div>
+    ${G.filter(g=>g.t.startsWith(key)).map(g=>{const tt=tatilAdi(g.t);return `<div class="vg ${vHg(g.n)>4?'hs':''} ${g.t===td?'bugun':''}" data-act="vardiyaGun" data-d="${g.t}" role="button" tabindex="0"><span><b>${g.t.slice(8)}</b> ${GUNAD[(vHg(g.n)+1)%7]}</span><span>${vCip(V,g.d)}</span><span>${vCip(V,g.g)}</span><span class="vn small muted">${[tt?`<b style="color:var(--bad)">${esc(tt)}</b>`:'',...g.uy.map(esc),g.el&&!g.uy.length?'Elle değiştirildi':'',esc(g.not)].filter(Boolean).join(' · ')}</span></div>`;}).join('')}
+    <div class="card-b small muted">Hafta içi gece 18:00 - 07:00. Hafta sonu gündüz 07:00 - 19:00, gece 19:00 - 07:00.</div></div>
+  <div class="card" style="margin-top:16px"><div class="card-h"><h3>${y} hesabı</h3><span class="hint">Mola düşülmüş saatler</span></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Görevli</th><th class="r">Gece</th><th class="r">Gündüz</th><th class="r">Çalışma saati</th><th class="r">En uzun hafta</th><th class="r">Fazla mesai</th><th class="r">Resmi tatilde</th></tr></thead><tbody>
+    ${gor.map(i=>{const k=K[i];return `<tr><td class="b">${esc(vAd(V,i))}</td><td class="r">${k.gece} nöbet</td><td class="r">${k.gunduz} nöbet</td><td class="r">${vS(k.saat)}</td><td class="r">${vS(k.enUzun)} saat</td><td class="r b">${vS(k.fazla)} saat</td><td class="r">${k.tatil} nöbet</td></tr>`;}).join('')}</tbody></table></div>
+    ${C.inf.length?`<div class="card-b"><ul class="v-uy">${C.inf.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</div>
+  <div class="card" style="margin-top:16px"><div class="card-h"><h3>3. kişi gelirse ne değişir?</h3><span class="hint">Tam yıl, izinler hariç</span></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Düzen</th><th class="r">${esc(vAd(V,0))} fazla mesai</th><th class="r">${esc(vAd(V,1))} fazla mesai</th><th class="r">3. kişi haftalık</th><th class="r">En uzun hafta</th></tr></thead><tbody>
+    ${alt.map(({m,h})=>`<tr><td class="b">${['2 kişi','3. kişi haftada 1 gece','3. kişi haftada 3 gece'][m]}${m===+V.mod?' <span class="tag ok">Seçili</span>':''}</td><td class="r">${vS(h[0].fazla)} saat</td><td class="r">${vS(h[1].fazla)} saat</td><td class="r">${m?vS(h[2].enUzun)+' saat':'—'}</td><td class="r">${vS(Math.max(...h.map(k=>k.enUzun)))} saat</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="small muted" style="margin:12px 4px">Fazla mesai haftalık 45 saatin üstü olarak, haftanın başladığı yıla yazılır. Onay formları taslaktır; imzalatmadan önce mali müşavirinize gösterin.</div>`;
+  const s=$('.serit'),o=s.querySelector('.on');if(o)s.scrollLeft+=o.getBoundingClientRect().left-s.getBoundingClientRect().left-(s.clientWidth-o.offsetWidth)/2;
+};
+const vYenile=()=>{const y=scrollY;PAGES.vardiya([window._vKey]);scrollTo(0,y);};
+const vImza=(V,k)=>`<div class="vimza">${k.map(i=>`<div>${esc(vAd(V,i))}<br><span style="color:#7a8580">Okudum, imza:</span></div>`).join('')}<div>${esc(S.settings.yonetim||'Yönetim')}<br><span style="color:#7a8580">İmza:</span></div></div>`;
+const vKural=(V,ek='')=>`<div class="vk"><b>Nöbet saatleri:</b> hafta içi gece 18:00 - 07:00 · hafta sonu gündüz 07:00 - 19:00, gece 19:00 - 07:00. Her nöbette toplam ${vS(V.mola)} saat mola kullanılır. Gece nöbeti yazılı günün akşamı başlar, ertesi sabah biter. Değişiklik önceden yönetime bildirilir.${ek}</div>`;
+const vAylar=y=>[...Array(12)].map((_,i)=>i).filter(i=>ym(y,i+1)>=VBAS.slice(0,7));
+function vYilDoc(y){const V=vAyar(),Q=vKisa(V),G=vPlan(y).filter(g=>g.t.startsWith(y+'-')),k=[0,1,2].filter(i=>G.some(g=>g.d===i||g.g===i));const aylar=vAylar(y),p=[];while(aylar.length)p.push(aylar.splice(0,6));
+  return p.map((A,s)=>`<div class="doc vdoc yatay ${s<p.length-1?'pb':''}"><div class="doc-in">${docHead('GÜVENLİK VARDİYA ÇİZELGESİ',[['Yıl',String(y)],['Sayfa',`${s+1} / ${p.length}`]])}
+    <div class="vy">${A.map(m=>`<div><h4>${MONTHS[m].toLocaleUpperCase('tr-TR')} ${y}</h4><table><thead><tr><th style="width:33%">Gün</th><th>Gündüz</th><th>Gece</th></tr></thead><tbody>${G.filter(g=>g.t.startsWith(ym(y,m+1))).map(g=>`<tr class="${vHg(g.n)>4?'hs':''}"><td><b>${g.t.slice(8)}</b> ${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'][vHg(g.n)]}${tatilAdi(g.t)?' ★':''}</td><td>${vCip(Q,g.d).replace('Dışarıdan yedek','Yedek')}</td><td>${vCip(Q,g.g).replace('Dışarıdan yedek','Yedek')}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
+    ${vKural(V,' ★ Resmi tatil.')}${vImza(V,k)}</div>${docFoot('Güvenlik vardiya çizelgesi')}</div>`).join('');}
+function vAyDoc(y){const V=vAyar(),G=vPlan(y),K=vHesap(y,G,V.mola),A=vAylar(y);
+  return A.map((m,s)=>{const L=G.filter(g=>g.t.startsWith(ym(y,m+1))),k=[0,1,2].filter(i=>L.some(g=>g.d===i||g.g===i));return `<div class="doc vdoc ay ${s<A.length-1?'pb':''}"><div class="doc-in">${docHead('GÜVENLİK VARDİYA ÇİZELGESİ',[['Dönem',pLabel(ym(y,m+1))],['Yayın',dfmt(today())]])}
+    <table style="margin-top:9px"><thead><tr><th>Tarih</th><th>Gün</th><th>Gündüz</th><th>Gece</th><th>Not</th></tr></thead><tbody>${L.map(g=>`<tr class="${vHg(g.n)>4?'hs':''}"><td><b>${dfmt(g.t)}</b></td><td>${GUNAD[(vHg(g.n)+1)%7]}</td><td>${vCip(V,g.d)}</td><td>${vCip(V,g.g)}</td><td>${[tatilAdi(g.t),g.not].filter(Boolean).map(esc).join(' · ')}</td></tr>`).join('')}</tbody></table>
+    <div class="vk">${k.map(i=>`<b>${esc(vAd(V,i))}:</b> ${K[i].ay[m].n} nöbet, ${vS(K[i].ay[m].s)} saat`).join(' &nbsp;·&nbsp; ')}</div>${vKural(V)}${vImza(V,k)}</div>${docFoot('Güvenlik vardiya çizelgesi')}</div>`;}).join('');}
+function vOnayDoc(y){const V=vAyar(),k=[0,1].concat(+V.mod?[2]:[]),N=[['pazartesi ve çarşamba gece','iki haftada bir perşembe gece','hafta sonu gündüz'],['salı ve cuma gece','iki haftada bir perşembe gece','hafta sonu gece'],[]];
+  if(+V.mod===1){N[0][1]=N[1][1]='';N[2]=['perşembe gece'];}if(+V.mod===2){N[0]=['perşembe gece','hafta sonu gündüz'];N[1]=['salı gece','hafta sonu gece'];N[2]=['pazartesi, çarşamba ve cuma gece'];}
+  return k.map((i,s)=>`<div class="doc vdoc onayf ${s<k.length-1?'pb':''}"><div class="doc-in">${docHead('ONAY FORMU',[['Yıl',String(y)]])}
+    <h3 style="text-align:center;margin:16px 0 12px;font-size:16px">Gece Çalışması ve Fazla Çalışma Onayı</h3>
+    <table><tbody>${[['İşyeri',esc(S.settings.binaAdi)],['İşveren unvanı',''],['İşçinin adı soyadı',esc(vAd(V,i))],['T.C. kimlik no',''],['Görevi','Güvenlik görevlisi'],['İşe giriş tarihi',V.pid[i]&&perOf(V.pid[i]).giris?dfmt(perOf(V.pid[i]).giris):'']].map(([a,b])=>`<tr><td style="width:32%"><b>${a}</b></td><td>${b}&nbsp;</td></tr>`).join('')}</tbody></table>
+    <ol><li>Nöbetlerim: ${N[i].filter(Boolean).join(', ')}. Hafta içi gece 18:00 - 07:00, hafta sonu gündüz 07:00 - 19:00, hafta sonu gece 19:00 - 07:00. ${y} yılı çizelgesi bana verildi.</li>
+      <li>Gece nöbetinde 7,5 saatin üzerinde çalışmayı kabul ediyorum. Mola düşüldükten sonra bir nöbetteki çalışmam 11 saati geçmeyecektir.</li>
+      <li>Haftalık 45 saati aşan çalışmayı kabul ediyorum. Fazla çalışmanın karşılığı yasaya uygun olarak ödenir ya da istersem serbest zaman olarak kullandırılır.</li>
+      <li>Her nöbette toplam ${vS(V.mola)} saat mola kullanacağım. İki nöbet arasında en az 11 saat, haftada en az 24 saat kesintisiz dinlenirim.</li>
+      ${i===1?'<li>Hafta sonu gündüz nöbeti tutamadığımı işverene bildirdim. Bu nedenle nöbetlerimin sürekli gece olduğunu biliyorum.</li>':''}
+      <li>Bu onayı yazılı bildirimle geri alabileceğimi biliyorum. Formun bir nüshası bana verildi.</li></ol>
+    <div>Tarih: ..... / ..... / 20.....</div><div class="vimza"><div>İşçi (ad soyad, imza)</div><div>İşveren / yönetici (ad soyad, imza)</div></div></div></div>`).join('');}
+Object.assign(ACT,{
+  vardiyaYaz:el=>{const y=+el.dataset.y,[d,ad]={yil:[vYilDoc,'Yıllık Güvenlik Vardiyası'],ay:[vAyDoc,'Aylık Güvenlik Vardiyası'],onay:[vOnayDoc,'Güvenlik Onay Formları']}[el.dataset.t];const h=d(y);if(MOBIL())savePDF(h,`${ad} ${y}`);else printHTML(h);},
+  vardiyaGun:el=>{const t=el.dataset.d,V=vAyar(),g=vPlan(+t.slice(0,4)).find(x=>x.t===t),E=V.deg[t]||{};if(!g)return;
+    const sec=(id,e,bos)=>`<select id="${id}"><option value="">Çizelgedeki gibi</option>${[0,1,...(+V.mod||E[e]===2?[2]:[]),3].map(i=>`<option value="${i}" ${E[e]===i?'selected':''}>${esc(vAd(V,i))}</option>`).join('')}${bos?`<option value="-1" ${E[e]===-1?'selected':''}>Nöbet yok</option>`:''}</select>`;
+    openModal(`${dfmt(t)} ${gunAd(t)}`,`<div class="fgrid"><label class="f">Gündüz nöbeti (${vSaatYaz(g.n,'d')})${sec('vD','d',vHg(g.n)<5)}</label><label class="f">Gece nöbeti (${vSaatYaz(g.n,'n')})${sec('vN','n',false)}</label><label class="f full">Not<input id="vNot" value="${esc(E.not||'')}" placeholder="Örn: yerine gelen kişinin adı"></label></div>`,
+      `<button class="btn" data-act="closeModal">Vazgeç</button><button class="btn primary" data-act="vardiyaGunKaydet" data-d="${t}">Kaydet</button>`,{noFocus:true});},
+  vardiyaGunKaydet:el=>{const t=el.dataset.d,V=vAyar(),d={...V.deg},x={};if($('#vD').value!=='')x.d=+$('#vD').value;if($('#vN').value!=='')x.n=+$('#vN').value;const nt=$('#vNot').value.trim();if(nt)x.not=nt;
+    if(Object.keys(x).length)d[t]=x;else delete d[t];vYaz({deg:d});closeModal();toast('Nöbet kaydedildi');vYenile();}
+});
+Object.assign(CHG,{
+  vardiyaAd:el=>{const V=vAyar(),i=+el.dataset.i,a=el.value.trim();if(!a){vYenile();return;}const g=personel().filter(p=>p.gorev==='guvenlik'),b=g.filter(x=>TRU(x.ad).startsWith(TRU(a)+' ')),p=g.find(x=>TRU(x.ad)===TRU(a))||(b.length===1?b[0]:null),ad=[...V.ad],pid=[...V.pid];
+    ad[i]=a;pid[i]=p?p.id:'';if(p)pid.forEach((q,j)=>{if(j!==i&&q===p.id){pid[j]=V.pid[i];ad[j]=vAd(V,i);}});vYaz({ad,pid});vYenile();},
+  vardiyaAyar:el=>{const f=el.dataset.f,o={};if(f==='mola')o.mola=Math.min(4,Math.max(0,parseNum(el.value)||0));else if(f==='mod')o.mod=+el.value;else o.bas=el.value;vYaz(o);vYenile();}
+});
 Object.assign(ACT,{
   perEdit:el=>perModal(el.dataset.id),
   izinAc:el=>izinModal(el.dataset.pid),
@@ -3123,7 +3249,7 @@ Object.assign(ACT,{
   onayAtla:el=>{onayYaz(el.dataset.id,'atla',ONAY_GUN);route();toast(ONAY_GUN+' gün sonra yeniden gösterilecek');},
   onayGordum:el=>{onayYaz(el.dataset.id,'gordum');route();},
   onayGeri:el=>{delete S.onay[el.dataset.id];save();route();}});
-const IZLE=new Set('go closeModal toggleMenu viewFis docView pvTab arsivView arsivPrint arsivReceipt copyMsg csvPeriod csvYillik kasaCSV kasaF obAc pdfBill pdfBills pdfReceipt printBill printBills printReceipt printStatement raporPdf raporPrint butcePdf butcePrint webCik webSifre webSifreKaydet webSurum webSurumBak webSurumNot webSurumKapat'.split(' '));
+const IZLE=new Set('go closeModal toggleMenu viewFis docView pvTab arsivView arsivPrint arsivReceipt copyMsg csvPeriod csvYillik kasaCSV kasaF obAc pdfBill pdfBills pdfReceipt printBill printBills printReceipt printStatement vardiyaYaz raporPdf raporPrint butcePdf butcePrint webCik webSifre webSifreKaydet webSurum webSurumBak webSurumNot webSurumKapat'.split(' '));
 const IZLE_CHG=new Set('arsivAll arsivYear cariAll dashYear docKey docT donemYear fisF kasaAy payFilter raporAy'.split(' '));
 const YONET=new Set('resetSeed importJSON webAktarSec webKisiEkle webKisiAd webKisi webKisiSifre webRol webSifreYeni webKopya webKayitlar webGecmis webGeriAl'.split(' '));
 const ROL={admin:'Yönetici',editor:'Yazabilir',viewer:'Yalnız görür'};
