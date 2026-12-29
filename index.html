@@ -227,6 +227,7 @@ body.locked #lock{display:flex;position:fixed;inset:0;align-items:center;justify
 .vg{display:grid;grid-template-columns:150px 1fr 1fr 1.3fr;gap:10px;align-items:center;width:100%;padding:8px 16px;border:0;border-bottom:1px solid var(--line2);background:none;font:inherit;font-size:13.5px;color:var(--ink);text-align:left}.vg[data-act]{cursor:pointer}.vg[data-act]:hover{background:var(--line2)}.vg.hs{background:var(--brand-soft)}.vg.bugun{box-shadow:inset 4px 0 0 var(--brand)}.vg.bas{font-size:12px;font-weight:600;color:var(--muted)}
 .vst{white-space:nowrap;font-size:12px;color:var(--muted)}.vdoc .vst{font-size:11px;color:#33403a;margin-left:6px}
 .vdoc .vsa{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}.vdoc .vsa div{border:1px solid #dbe3df;border-radius:4px;padding:3px 8px;font-size:11px;text-align:center}.vdoc.yatay .doc-head{padding-bottom:5px}
+.v-sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.v-sec .btn{justify-content:center;min-height:46px}
 .v-uy{margin:0;padding-left:18px;line-height:1.7;font-size:13.5px}.v-ay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:860px){.vg{grid-template-columns:82px 1fr 1fr;gap:6px 8px;padding:9px 14px}.vg>.vn{grid-column:1/-1;font-size:12.5px}.vg>.vn:empty{display:none}.v-ay{grid-template-columns:minmax(0,1fr)}}
 .vdoc .doc-in{padding:12px 18px 10px}.vdoc .vy{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:8px}.vdoc.yatay table{table-layout:fixed}.vdoc.yatay .vy td,.vdoc.yatay .vy th{white-space:nowrap;overflow:hidden;padding:.3px 3px;font-size:9.4px;line-height:1.25}.vdoc.yatay .doc-in{padding:8px 18px 7px}.vdoc.yatay .vy span{padding:0 4px;line-height:1.2}.vdoc.yatay .vimza{margin-top:7px}.vdoc.yatay .vimza div{height:44px}.vdoc.yatay .vk{margin-top:7px;font-size:10px}#pdfAtolye .vdoc.yatay{width:1032px}.vdoc .vy h4{margin:0;background:#12382b;color:#fff;font-size:11px;padding:4px 7px;letter-spacing:.6px}
@@ -634,7 +635,7 @@ const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağust
 /* Web kopyasında config.js bulunur; bilgisayardaki dosyada WEB=false ve her şey eskisi gibi çalışır */
 const WEB=!!window.AIDAT_CONFIG;let ME=null;
 /* Her yayında sürüm artırılır; açık sayfalar bu satırı sunucudakiyle karşılaştırıp yenileme bildirimi gösterir */
-const SURUM='1.10';
+const SURUM='1.11';
 /* Görünüm: telefon ayarına göre açık / koyu; seçim yalnızca bu cihazda saklanır */
 const gorMQ=matchMedia('(prefers-color-scheme: dark)');
 function gorunum(v){let a='oto';try{if(v)localStorage.setItem('aidat-gorunum',v);a=v||localStorage.getItem('aidat-gorunum')||'oto';}catch(_){a=v||'oto';}
@@ -642,7 +643,7 @@ function gorunum(v){let a='oto';try{if(v)localStorage.setItem('aidat-gorunum',v)
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=g?'#0d1613':'#f1f8f4';}
 document.getElementById('gorSec').onchange=e=>gorunum(e.target.value);gorMQ.addEventListener('change',()=>gorunum());gorunum();
 document.getElementById('sideVer').textContent='Sürüm '+SURUM;
-const SURUM_NOT=['Vardiya listelerinde nöbet saatleri de yazıyor','Güvenlik Vardiyası sayfası: yıllık çizelge, yazdırma, onay formları, fazla mesai hesabı ve 3. kişi seçeneği','Telefonda tek satırlık tahsilat ve kiracı listeleri, kısa ana ekran, kolay tahsilat girişi, ay şeridi ve koyu görünüm','Telefon ve tablette yeni tema: açık zemin, yeşil aidat kartı, son ödemeler ve 6 aylık grafik','Onay Bekleyenler ekranı: geciken aidat hatırlatmaları, kesinleşmeyen aylar ve bütçeyi aşan giderler onayınıza sunuluyor','Sürüm numarası menünün altında ve giriş ekranında yazıyor','Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
+const SURUM_NOT=['Aylık vardiya çıktısında ay seçiliyor','Vardiya listelerinde nöbet saatleri de yazıyor','Güvenlik Vardiyası sayfası: yıllık çizelge, yazdırma, onay formları, fazla mesai hesabı ve 3. kişi seçeneği','Telefonda tek satırlık tahsilat ve kiracı listeleri, kısa ana ekran, kolay tahsilat girişi, ay şeridi ve koyu görünüm','Telefon ve tablette yeni tema: açık zemin, yeşil aidat kartı, son ödemeler ve 6 aylık grafik','Onay Bekleyenler ekranı: geciken aidat hatırlatmaları, kesinleşmeyen aylar ve bütçeyi aşan giderler onayınıza sunuluyor','Sürüm numarası menünün altında ve giriş ekranında yazıyor','Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
 const BREG_KEY='aidat-aktif-bina';
 const BINALAR=[
   {id:'b1',ad:'1. Bina',kisa:'Aidat',alt:'',slug:'bina-1',key:'aidat-b1',klasor:null,db:'aidat-b1',tip:'ismerkezi',wk:'b1'},
@@ -2725,7 +2726,7 @@ function vKontrol(y,G,K,V){const bad=[],inf=[],Y=G.filter(g=>g.t.startsWith(y+'-
 PAGES['vardiya']=([key])=>{const V=vAyar(),td=today();key=/^\d{4}-\d\d$/.test(key||'')?key:window._vKey||(td.slice(5,7)==='12'?ym(+td.slice(0,4)+1,1):td.slice(0,7));if(key<VBAS.slice(0,7))key=VBAS.slice(0,7);window._vKey=key;const y=+key.slice(0,4);
   const G=vPlan(y),K=vHesap(y,G,V.mola),C=vKontrol(y,G,K,V),gor=[0,1,2].filter(i=>i<2||K[i].gece+K[i].gunduz>0||+V.mod);
   setTop('Güvenlik Vardiyası',`${y} yılı çizelgesi. Bir güne dokunup nöbeti değiştirebilirsiniz.`,
-    `${y>2026?`<a class="btn ghost" href="#/vardiya/${y-1}-12">← ${y-1}</a>`:''}<a class="btn ghost" href="#/vardiya/${y+1}-01">${y+1} →</a><button class="btn" data-act="vardiyaYaz" data-t="onay" data-y="${y}">${ic('doc')}Onay formları</button><button class="btn" data-act="vardiyaYaz" data-t="ay" data-y="${y}">${ic('print')}Aylık çıktı</button><button class="btn primary" data-act="vardiyaYaz" data-t="yil" data-y="${y}">${ic('print')}Yıllık çıktı</button>`);
+    `${y>2026?`<a class="btn ghost" href="#/vardiya/${y-1}-12">← ${y-1}</a>`:''}<a class="btn ghost" href="#/vardiya/${y+1}-01">${y+1} →</a><button class="btn" data-act="vardiyaYaz" data-t="onay" data-y="${y}">${ic('doc')}Onay formları</button><button class="btn" data-act="vardiyaAySec" data-y="${y}">${ic('print')}Aylık çıktı</button><button class="btn primary" data-act="vardiyaYaz" data-t="yil" data-y="${y}">${ic('print')}Yıllık çıktı</button>`);
   const alt=[0,1,2].map(m=>({m,h:vHesap(y,vPlan(y,m,true),V.mola)}));
   const bagsiz=[0,1].concat(+V.mod?[2]:[]).filter(i=>!V.pid[i]);
   $('#content').innerHTML=`<div class="alert ${C.bad.length?'bad':'ok'}" style="display:block;margin-bottom:14px"><b>${C.bad.length?'Düzeltilmesi gerekenler':'Boş ya da çakışan nöbet yok'}</b>${C.bad.length?`<ul class="v-uy">${C.bad.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
@@ -2758,7 +2759,7 @@ function vYilDoc(y){const V=vAyar(),Q=vKisa(V),G=vPlan(y).filter(g=>g.t.startsWi
     <div class="vsa"><div>Hafta içi gece <b>18:00 - 07:00</b></div><div>Cumartesi, pazar gündüz <b>07:00 - 19:00</b></div><div>Cumartesi, pazar gece <b>19:00 - 07:00</b></div></div>
     <div class="vy">${A.map(m=>`<div><h4>${MONTHS[m].toLocaleUpperCase('tr-TR')} ${y}</h4><table><thead><tr><th style="width:33%">Gün</th><th>Gündüz</th><th>Gece</th></tr></thead><tbody>${G.filter(g=>g.t.startsWith(ym(y,m+1))).map(g=>`<tr class="${vHg(g.n)>4?'hs':''}"><td><b>${g.t.slice(8)}</b> ${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'][vHg(g.n)]}${tatilAdi(g.t)?' ★':''}</td><td>${vCip(Q,g.d).replace('Dışarıdan yedek','Yedek')}</td><td>${vCip(Q,g.g).replace('Dışarıdan yedek','Yedek')}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
     <div class="vk">Her nöbette toplam ${vS(V.mola)} saat mola kullanılır. Gece nöbeti yazılı günün akşamı başlar, ertesi sabah biter. Değişiklik önceden yönetime bildirilir. ★ Resmi tatil.</div>${vImza(V,k)}</div>${docFoot('Güvenlik vardiya çizelgesi')}</div>`).join('');}
-function vAyDoc(y){const V=vAyar(),G=vPlan(y),K=vHesap(y,G,V.mola),A=vAylar(y);
+function vAyDoc(y,ay){const V=vAyar(),G=vPlan(y),K=vHesap(y,G,V.mola),A=vAylar(y).filter(m=>ay==null||m===ay);
   return A.map((m,s)=>{const L=G.filter(g=>g.t.startsWith(ym(y,m+1))),k=[0,1,2].filter(i=>L.some(g=>g.d===i||g.g===i));return `<div class="doc vdoc ay ${s<A.length-1?'pb':''}"><div class="doc-in">${docHead('GÜVENLİK VARDİYA ÇİZELGESİ',[['Dönem',pLabel(ym(y,m+1))],['Yayın',dfmt(today())]])}
     <table style="margin-top:9px"><thead><tr><th>Tarih</th><th>Gün</th><th>Gündüz</th><th>Gece</th><th>Not</th></tr></thead><tbody>${L.map(g=>`<tr class="${vHg(g.n)>4?'hs':''}"><td><b>${dfmt(g.t)}</b></td><td>${GUNAD[(vHg(g.n)+1)%7]}</td><td>${vCip(V,g.d)}${vSt(g,'d')}</td><td>${vCip(V,g.g)}${vSt(g,'n')}</td><td>${[tatilAdi(g.t),g.not].filter(Boolean).map(esc).join(' · ')}</td></tr>`).join('')}</tbody></table>
     <div class="vk">${k.map(i=>`<b>${esc(vAd(V,i))}:</b> ${K[i].ay[m].n} nöbet, ${vS(K[i].ay[m].s)} saat`).join(' &nbsp;·&nbsp; ')}</div>${vKural(V)}${vImza(V,k)}</div>${docFoot('Güvenlik vardiya çizelgesi')}</div>`;}).join('');}
@@ -2775,7 +2776,10 @@ function vOnayDoc(y){const V=vAyar(),k=[0,1].concat(+V.mod?[2]:[]),N=[['pazartes
       <li>Bu onayı yazılı bildirimle geri alabileceğimi biliyorum. Formun bir nüshası bana verildi.</li></ol>
     <div>Tarih: ..... / ..... / 20.....</div><div class="vimza"><div>İşçi (ad soyad, imza)</div><div>İşveren / yönetici (ad soyad, imza)</div></div></div></div>`).join('');}
 Object.assign(ACT,{
-  vardiyaYaz:el=>{const y=+el.dataset.y,[d,ad]={yil:[vYilDoc,'Yıllık Güvenlik Vardiyası'],ay:[vAyDoc,'Aylık Güvenlik Vardiyası'],onay:[vOnayDoc,'Güvenlik Onay Formları']}[el.dataset.t];const h=d(y);if(MOBIL())savePDF(h,`${ad} ${y}`);else printHTML(h);},
+  vardiyaYaz:el=>{const y=+el.dataset.y,[d,ad]={yil:[vYilDoc,'Yıllık Güvenlik Vardiyası'],ay:[vAyDoc,'Aylık Güvenlik Vardiyası'],onay:[vOnayDoc,'Güvenlik Onay Formları']}[el.dataset.t],m=el.dataset.m?+el.dataset.m:null;const h=d(y,m);if($('#modalBg').classList.contains('on'))closeModal();if(MOBIL())savePDF(h,m!=null?`Güvenlik Vardiyası ${MONTHS[m]} ${y}`:`${ad} ${y}`);else printHTML(h);},
+  vardiyaAySec:el=>{const y=+el.dataset.y,s=+(window._vKey||'').slice(5,7)-1;
+    openModal(`${y} aylık çıktı`,`<p style="margin-top:0">Hangi ayı yazdırmak istiyorsunuz?</p><div class="v-sec">${vAylar(y).map(m=>`<button class="btn ${m===s?'primary':''}" data-act="vardiyaYaz" data-t="ay" data-y="${y}" data-m="${m}">${MONTHS[m]}</button>`).join('')}</div>`,
+      `<button class="btn" data-act="closeModal">Vazgeç</button><button class="btn" data-act="vardiyaYaz" data-t="ay" data-y="${y}">Bütün aylar</button>`,{noFocus:true});},
   vardiyaGun:el=>{const t=el.dataset.d,V=vAyar(),g=vPlan(+t.slice(0,4)).find(x=>x.t===t),E=V.deg[t]||{};if(!g)return;
     const sec=(id,e,bos)=>`<select id="${id}"><option value="">Çizelgedeki gibi</option>${[0,1,...(+V.mod||E[e]===2?[2]:[]),3].map(i=>`<option value="${i}" ${E[e]===i?'selected':''}>${esc(vAd(V,i))}</option>`).join('')}${bos?`<option value="-1" ${E[e]===-1?'selected':''}>Nöbet yok</option>`:''}</select>`;
     openModal(`${dfmt(t)} ${gunAd(t)}`,`<div class="fgrid"><label class="f">Gündüz nöbeti (${vSaatYaz(g.n,'d')})${sec('vD','d',vHg(g.n)<5)}</label><label class="f">Gece nöbeti (${vSaatYaz(g.n,'n')})${sec('vN','n',false)}</label><label class="f full">Not<input id="vNot" value="${esc(E.not||'')}" placeholder="Örn: yerine gelen kişinin adı"></label></div>`,
@@ -3255,7 +3259,7 @@ Object.assign(ACT,{
   onayAtla:el=>{onayYaz(el.dataset.id,'atla',ONAY_GUN);route();toast(ONAY_GUN+' gün sonra yeniden gösterilecek');},
   onayGordum:el=>{onayYaz(el.dataset.id,'gordum');route();},
   onayGeri:el=>{delete S.onay[el.dataset.id];save();route();}});
-const IZLE=new Set('go closeModal toggleMenu viewFis docView pvTab arsivView arsivPrint arsivReceipt copyMsg csvPeriod csvYillik kasaCSV kasaF obAc pdfBill pdfBills pdfReceipt printBill printBills printReceipt printStatement vardiyaYaz raporPdf raporPrint butcePdf butcePrint webCik webSifre webSifreKaydet webSurum webSurumBak webSurumNot webSurumKapat'.split(' '));
+const IZLE=new Set('go closeModal toggleMenu viewFis docView pvTab arsivView arsivPrint arsivReceipt copyMsg csvPeriod csvYillik kasaCSV kasaF obAc pdfBill pdfBills pdfReceipt printBill printBills printReceipt printStatement vardiyaYaz vardiyaAySec raporPdf raporPrint butcePdf butcePrint webCik webSifre webSifreKaydet webSurum webSurumBak webSurumNot webSurumKapat'.split(' '));
 const IZLE_CHG=new Set('arsivAll arsivYear cariAll dashYear docKey docT donemYear fisF kasaAy payFilter raporAy'.split(' '));
 const YONET=new Set('resetSeed importJSON webAktarSec webKisiEkle webKisiAd webKisi webKisiSifre webRol webSifreYeni webKopya webKayitlar webGecmis webGeriAl'.split(' '));
 const ROL={admin:'Yönetici',editor:'Yazabilir',viewer:'Yalnız görür'};
