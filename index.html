@@ -223,7 +223,7 @@ body.locked #lock{display:flex;position:fixed;inset:0;align-items:center;justify
 .clip.nofis{background:transparent;border:1px dashed #d9a35a;color:#a8650f;cursor:pointer}
 @media (max-width:860px){.fis-view{grid-template-columns:1fr}.fis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}.fis-img{height:120px}}
 /* Güvenlik vardiyası */
-.v0,.v1,.v2,.v3{display:inline-block;border-radius:7px;padding:3px 9px;font-weight:600}.v0{background:#d8e8f8;color:#123f6b}.v1{background:#e6dff6;color:#43297a}.v2{background:#fde6c4;color:#6f4305}.v3{background:#e3e8e5;color:#33403a}.vx{display:inline-block;border-radius:7px;padding:3px 9px;font-weight:700;background:#b42318;color:#fff}
+.v0,.v1,.v2,.v3{display:inline-block;border-radius:7px;padding:3px 9px;font-weight:600}.v0{background:#cde2fb;color:#0f3d6e}.v1{background:#ffd3a3;color:#6b3300}.v2{background:#e6dff6;color:#43297a}.v3{background:#e3e8e5;color:#33403a}.vx{display:inline-block;border-radius:7px;padding:3px 9px;font-weight:700;background:#b42318;color:#fff}
 .vg{display:grid;grid-template-columns:150px 1fr 1fr 1.3fr;gap:10px;align-items:center;width:100%;padding:8px 16px;border:0;border-bottom:1px solid var(--line2);background:none;font:inherit;font-size:13.5px;color:var(--ink);text-align:left}.vg[data-act]{cursor:pointer}.vg[data-act]:hover{background:var(--line2)}.vg.hs{background:var(--brand-soft)}.vg.bugun{box-shadow:inset 4px 0 0 var(--brand)}.vg.bas{font-size:12px;font-weight:600;color:var(--muted)}
 .vst{white-space:nowrap;font-size:12px;color:var(--muted)}.vdoc .vst{font-size:11px;color:#33403a;margin-left:6px}
 .vdoc .vsa{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}.vdoc .vsa div{border:1px solid #dbe3df;border-radius:4px;padding:3px 8px;font-size:11px;text-align:center}.vdoc.yatay .doc-head{padding-bottom:5px}
@@ -232,6 +232,7 @@ body.locked #lock{display:flex;position:fixed;inset:0;align-items:center;justify
 @media (max-width:860px){.vg{grid-template-columns:82px 1fr 1fr;gap:6px 8px;padding:9px 14px}.vg>.vn{grid-column:1/-1;font-size:12.5px}.vg>.vn:empty{display:none}.v-ay{grid-template-columns:minmax(0,1fr)}}
 .vdoc .doc-in{padding:12px 18px 10px}.vdoc .vy{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:8px}.vdoc.yatay table{table-layout:fixed}.vdoc.yatay .vy td,.vdoc.yatay .vy th{white-space:nowrap;overflow:hidden;padding:.3px 3px;font-size:9.4px;line-height:1.25}.vdoc.yatay .doc-in{padding:8px 18px 7px}.vdoc.yatay .vy span{padding:0 4px;line-height:1.2}.vdoc.yatay .vimza{margin-top:7px}.vdoc.yatay .vimza div{height:44px}.vdoc.yatay .vk{margin-top:7px;font-size:10px}#pdfAtolye .vdoc.yatay{width:1032px}.vdoc .vy h4{margin:0;background:#12382b;color:#fff;font-size:11px;padding:4px 7px;letter-spacing:.6px}
 .vdoc table{width:100%;border-collapse:collapse}.vdoc table td,.vdoc table th{border:1px solid #dbe3df;padding:1.6px 5px;font-size:9.6px;line-height:1.3;text-align:left}.vdoc table th{background:#eef4f1}.vdoc tr.hs td{background:#eef5f1}.vdoc .v0,.vdoc .v1,.vdoc .v2,.vdoc .v3,.vdoc .vx{padding:0 5px;border-radius:3px;font-size:9.4px}
+.vdoc.ay table{table-layout:fixed}.vdoc.ay td{white-space:nowrap;overflow:hidden}.vdoc.ay td:last-child{white-space:normal;font-size:10px!important;line-height:1.2}
 .vdoc.ay table td,.vdoc.ay table th{font-size:11.5px;padding:3px 8px}.vdoc.ay .v0,.vdoc.ay .v1,.vdoc.ay .v2,.vdoc.ay .v3,.vdoc.ay .vx{font-size:11.5px;padding:0 9px}
 .vdoc .vk{margin-top:9px;font-size:11px;line-height:1.55}.vdoc .vimza{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin-top:10px}.vdoc .vimza div{border:1px dashed #b9c6bf;border-radius:4px;padding:6px 9px;height:58px;font-size:11px}
 .vdoc.onayf{font-size:13px}.vdoc.onayf .doc-in{padding:18px 30px}.vdoc.onayf table td{font-size:12.5px;padding:7px 9px}.vdoc.onayf ol{padding-left:20px;line-height:1.6;margin:14px 0}.vdoc.onayf li{margin-bottom:9px}.vdoc.onayf .vimza div{height:96px;font-size:12px}
@@ -635,7 +636,7 @@ const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağust
 /* Web kopyasında config.js bulunur; bilgisayardaki dosyada WEB=false ve her şey eskisi gibi çalışır */
 const WEB=!!window.AIDAT_CONFIG;let ME=null;
 /* Her yayında sürüm artırılır; açık sayfalar bu satırı sunucudakiyle karşılaştırıp yenileme bildirimi gösterir */
-const SURUM='1.11';
+const SURUM='1.12';
 /* Görünüm: telefon ayarına göre açık / koyu; seçim yalnızca bu cihazda saklanır */
 const gorMQ=matchMedia('(prefers-color-scheme: dark)');
 function gorunum(v){let a='oto';try{if(v)localStorage.setItem('aidat-gorunum',v);a=v||localStorage.getItem('aidat-gorunum')||'oto';}catch(_){a=v||'oto';}
@@ -643,7 +644,7 @@ function gorunum(v){let a='oto';try{if(v)localStorage.setItem('aidat-gorunum',v)
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=g?'#0d1613':'#f1f8f4';}
 document.getElementById('gorSec').onchange=e=>gorunum(e.target.value);gorMQ.addEventListener('change',()=>gorunum());gorunum();
 document.getElementById('sideVer').textContent='Sürüm '+SURUM;
-const SURUM_NOT=['Aylık vardiya çıktısında ay seçiliyor','Vardiya listelerinde nöbet saatleri de yazıyor','Güvenlik Vardiyası sayfası: yıllık çizelge, yazdırma, onay formları, fazla mesai hesabı ve 3. kişi seçeneği','Telefonda tek satırlık tahsilat ve kiracı listeleri, kısa ana ekran, kolay tahsilat girişi, ay şeridi ve koyu görünüm','Telefon ve tablette yeni tema: açık zemin, yeşil aidat kartı, son ödemeler ve 6 aylık grafik','Onay Bekleyenler ekranı: geciken aidat hatırlatmaları, kesinleşmeyen aylar ve bütçeyi aşan giderler onayınıza sunuluyor','Sürüm numarası menünün altında ve giriş ekranında yazıyor','Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
+const SURUM_NOT=['Vardiya çıktıları her zaman tek sayfaya sığıyor, saat toplamı yazmıyor','Aylık vardiya çıktısında ay seçiliyor','Vardiya listelerinde nöbet saatleri de yazıyor','Güvenlik Vardiyası sayfası: yıllık çizelge, yazdırma, onay formları, fazla mesai hesabı ve 3. kişi seçeneği','Telefonda tek satırlık tahsilat ve kiracı listeleri, kısa ana ekran, kolay tahsilat girişi, ay şeridi ve koyu görünüm','Telefon ve tablette yeni tema: açık zemin, yeşil aidat kartı, son ödemeler ve 6 aylık grafik','Onay Bekleyenler ekranı: geciken aidat hatırlatmaları, kesinleşmeyen aylar ve bütçeyi aşan giderler onayınıza sunuluyor','Sürüm numarası menünün altında ve giriş ekranında yazıyor','Telefonda bildirim, makbuz, ekstre ve rapor PDF\'leri ekranda açılıyor; oradan paylaşılabiliyor','Yeni sürüm çıkınca ekranda yenileme bildirimi görünüyor','Telefonda yeşil başlıklı yeni tema ve yeşil uygulama ikonu'];
 const BREG_KEY='aidat-aktif-bina';
 const BINALAR=[
   {id:'b1',ad:'1. Bina',kisa:'Aidat',alt:'',slug:'bina-1',key:'aidat-b1',klasor:null,db:'aidat-b1',tip:'ismerkezi',wk:'b1'},
@@ -1072,7 +1073,12 @@ function downloadCSV(name,rows){
   const cell=v=>typeof v==='number'?String(r2(v)).replace('.',','):('"'+String(v??'').replace(/"/g,'""')+'"');
   downloadText(name,'﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
 }
-function printHTML(html){$('#print-area').innerHTML=html;setTimeout(()=>window.print(),50);}
+function printHTML(html){$('#print-area').innerHTML=html;if(html.includes('vdoc'))sigdir($('#print-area'));setTimeout(()=>window.print(),50);}
+/* Vardiya belgelerini basılacak genişlikte ölçer, uzunsa tek A4 sayfaya sığacak kadar küçültür */
+function sigdir(alan){const o=document.createElement('div');o.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none';document.body.appendChild(o);
+  try{for(const d of alan.querySelectorAll('.vdoc')){const yat=d.classList.contains('yatay'),en=yat?1032:703,uz=yat?665:980;o.style.width=en+'px';const k=d.cloneNode(true);k.style.maxWidth='none';k.style.margin='0';o.replaceChildren(k);
+    const h=k.getBoundingClientRect().height;if(h>uz)d.style.zoom=(Math.floor(uz/h*100)/100).toFixed(2);}}
+  finally{o.remove();}}
 /* PDF: Chrome'un yazdırma penceresinde "PDF olarak kaydet" — dosya adı sekme başlığından gelir */
 const MOBIL=()=>matchMedia('(max-width:860px),(pointer:coarse)').matches;
 const betik=(src,sri)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.integrity=sri;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('kitaplik'));};document.head.appendChild(s);});
@@ -1091,9 +1097,9 @@ async function pdfUret(html,ilerle,devam){await pdfAraclari();
     const D=[...at.querySelectorAll('.doc')],yat=d=>d.classList.contains('yatay'),pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:D[0]&&yat(D[0])?'l':'p',compress:true}),res=[];
     for(let i=0;i<D.length;i++){if(!devam())return null;ilerle(i,D.length);
       const cv=await html2canvas(D[i],{scale:2,backgroundColor:'#ffffff',logging:false,windowWidth:1200,windowHeight:1600,ignoreElements:e=>e.classList?.contains('app')||['modalBg','lock','tabbar','print-area','surumBar'].includes(e.id)});
-      const [en,uz]=yat(D[i])?[273,186]:[186,273],boy=Math.floor(cv.width*uz/en);let y=0;
+      const [en,uz]=yat(D[i])?[273,186]:[186,273],tek=D[i].classList.contains('vdoc'),boy=tek?cv.height:Math.floor(cv.width*uz/en);let y=0;
       while(y<cv.height-4){const s=bolmeYeri(cv,y,boy),p=document.createElement('canvas');p.width=cv.width;p.height=s-y;p.getContext('2d').drawImage(cv,0,-y);
-        const u=p.toDataURL('image/jpeg',.9);if(res.length)pdf.addPage('a4',en>uz?'l':'p');pdf.addImage(u,'JPEG',12,12,en,en*p.height/p.width);res.push(u);p.width=0;y=s;}
+        const u=p.toDataURL('image/jpeg',.9);if(res.length)pdf.addPage('a4',en>uz?'l':'p');const kc=tek?Math.min(1,uz/(en*p.height/p.width)):1;pdf.addImage(u,'JPEG',12+en*(1-kc)/2,12,en*kc,en*kc*p.height/p.width);res.push(u);p.width=0;y=s;}
       cv.width=0;await new Promise(r=>setTimeout(r));}
     if(!res.length)throw new Error('bos');
     return {blob:pdf.output('blob'),res};}
@@ -2759,10 +2765,9 @@ function vYilDoc(y){const V=vAyar(),Q=vKisa(V),G=vPlan(y).filter(g=>g.t.startsWi
     <div class="vsa"><div>Hafta içi gece <b>18:00 - 07:00</b></div><div>Cumartesi, pazar gündüz <b>07:00 - 19:00</b></div><div>Cumartesi, pazar gece <b>19:00 - 07:00</b></div></div>
     <div class="vy">${A.map(m=>`<div><h4>${MONTHS[m].toLocaleUpperCase('tr-TR')} ${y}</h4><table><thead><tr><th style="width:33%">Gün</th><th>Gündüz</th><th>Gece</th></tr></thead><tbody>${G.filter(g=>g.t.startsWith(ym(y,m+1))).map(g=>`<tr class="${vHg(g.n)>4?'hs':''}"><td><b>${g.t.slice(8)}</b> ${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'][vHg(g.n)]}${tatilAdi(g.t)?' ★':''}</td><td>${vCip(Q,g.d).replace('Dışarıdan yedek','Yedek')}</td><td>${vCip(Q,g.g).replace('Dışarıdan yedek','Yedek')}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
     <div class="vk">Her nöbette toplam ${vS(V.mola)} saat mola kullanılır. Gece nöbeti yazılı günün akşamı başlar, ertesi sabah biter. Değişiklik önceden yönetime bildirilir. ★ Resmi tatil.</div>${vImza(V,k)}</div>${docFoot('Güvenlik vardiya çizelgesi')}</div>`).join('');}
-function vAyDoc(y,ay){const V=vAyar(),G=vPlan(y),K=vHesap(y,G,V.mola),A=vAylar(y).filter(m=>ay==null||m===ay);
+function vAyDoc(y,ay){const V=vAyar(),Q=vKisa(V),G=vPlan(y),A=vAylar(y).filter(m=>ay==null||m===ay);
   return A.map((m,s)=>{const L=G.filter(g=>g.t.startsWith(ym(y,m+1))),k=[0,1,2].filter(i=>L.some(g=>g.d===i||g.g===i));return `<div class="doc vdoc ay ${s<A.length-1?'pb':''}"><div class="doc-in">${docHead('GÜVENLİK VARDİYA ÇİZELGESİ',[['Dönem',pLabel(ym(y,m+1))],['Yayın',dfmt(today())]])}
-    <table style="margin-top:9px"><thead><tr><th>Tarih</th><th>Gün</th><th>Gündüz</th><th>Gece</th><th>Not</th></tr></thead><tbody>${L.map(g=>`<tr class="${vHg(g.n)>4?'hs':''}"><td><b>${dfmt(g.t)}</b></td><td>${GUNAD[(vHg(g.n)+1)%7]}</td><td>${vCip(V,g.d)}${vSt(g,'d')}</td><td>${vCip(V,g.g)}${vSt(g,'n')}</td><td>${[tatilAdi(g.t),g.not].filter(Boolean).map(esc).join(' · ')}</td></tr>`).join('')}</tbody></table>
-    <div class="vk">${k.map(i=>`<b>${esc(vAd(V,i))}:</b> ${K[i].ay[m].n} nöbet, ${vS(K[i].ay[m].s)} saat`).join(' &nbsp;·&nbsp; ')}</div>${vKural(V)}${vImza(V,k)}</div>${docFoot('Güvenlik vardiya çizelgesi')}</div>`;}).join('');}
+    <table style="margin-top:9px"><thead><tr><th style="width:12.5%">Tarih</th><th style="width:12.5%">Gün</th><th style="width:25%">Gündüz</th><th style="width:25%">Gece</th><th>Not</th></tr></thead><tbody>${L.map(g=>`<tr class="${vHg(g.n)>4?'hs':''}"><td><b>${dfmt(g.t)}</b></td><td>${GUNAD[(vHg(g.n)+1)%7]}</td><td>${vCip(Q,g.d).replace('Dışarıdan yedek','Yedek')}${vSt(g,'d')}</td><td>${vCip(Q,g.g).replace('Dışarıdan yedek','Yedek')}${vSt(g,'n')}</td><td>${[tatilAdi(g.t),g.not].filter(Boolean).map(esc).join(' · ')}</td></tr>`).join('')}</tbody></table>${vKural(V)}${vImza(V,k)}</div>${docFoot('Güvenlik vardiya çizelgesi')}</div>`;}).join('');}
 function vOnayDoc(y){const V=vAyar(),k=[0,1].concat(+V.mod?[2]:[]),N=[['pazartesi ve çarşamba gece','iki haftada bir perşembe gece','hafta sonu gündüz'],['salı ve cuma gece','iki haftada bir perşembe gece','hafta sonu gece'],[]];
   if(+V.mod===1){N[0][1]=N[1][1]='';N[2]=['perşembe gece'];}if(+V.mod===2){N[0]=['perşembe gece','hafta sonu gündüz'];N[1]=['salı gece','hafta sonu gece'];N[2]=['pazartesi, çarşamba ve cuma gece'];}
   return k.map((i,s)=>`<div class="doc vdoc onayf ${s<k.length-1?'pb':''}"><div class="doc-in">${docHead('ONAY FORMU',[['Yıl',String(y)]])}
